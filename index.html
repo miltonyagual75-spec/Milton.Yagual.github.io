@@ -1,0 +1,4371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmprendeUESER – Mi Plan de Negocios</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+  /* =============================================
+     VARIABLES Y RESET
+  ============================================= */
+  :root {
+    --amber:   #F5A623;
+    --amber-d: #D4891A;
+    --cocoa:   #3E1F00;
+    --cocoa-m: #6B3A1F;
+    --cream:   #FFF8EE;
+    --green:   #2A9D5C;
+    --red:     #E05C45;
+    --sky:     #3B82F6;
+    --card-bg: #FFFFFF;
+    --muted:   #8C7B70;
+    --border:  #EDE0D4;
+    --shadow:  0 4px 24px rgba(62,31,0,.08);
+    --radius:  16px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--cocoa);
+    min-height: 100vh;
+  }
+
+  /* =============================================
+     HEADER / HERO
+  ============================================= */
+  .app-header {
+    background: linear-gradient(135deg, var(--cocoa) 0%, var(--cocoa-m) 100%);
+    color: #fff;
+    padding: 2rem 1.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-header::before {
+    content: '';
+    position: absolute;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(245,166,35,.12);
+    top: -100px; right: -80px;
+    pointer-events: none;
+  }
+  .app-header::after {
+    content: '';
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(245,166,35,.07);
+    bottom: -60px; left: 40px;
+    pointer-events: none;
+  }
+  .app-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.9rem;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .app-title span { color: var(--amber); }
+  .app-subtitle {
+    font-size: .88rem;
+    opacity: .75;
+    margin-top: .3rem;
+  }
+  .badge-sector {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--cocoa);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .25rem .75rem;
+    border-radius: 99px;
+  }
+
+  /* =============================================
+     BARRA DE PROGRESO GENERAL
+  ============================================= */
+  .progress-wrap { padding: 1rem 1.5rem .5rem; }
+  .progress-label {
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--cocoa-m);
+    margin-bottom: .4rem;
+    display: flex;
+    justify-content: space-between;
+  }
+  .progress {
+    height: 10px;
+    border-radius: 99px;
+    background: var(--border);
+  }
+  .progress-bar {
+    background: linear-gradient(90deg, var(--amber-d), var(--amber));
+    border-radius: 99px;
+    transition: width .5s ease;
+  }
+
+  /* =============================================
+     STEPPER NAV
+  ============================================= */
+  .stepper-nav {
+    display: flex;
+    gap: .5rem;
+    overflow-x: auto;
+    padding: .75rem 1.5rem;
+    scrollbar-width: none;
+  }
+  .stepper-nav::-webkit-scrollbar { display: none; }
+  .step-btn {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 99px;
+    padding: .4rem .9rem;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .step-btn .num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .68rem;
+    font-weight: 700;
+    transition: background .2s, color .2s;
+  }
+  .step-btn.active {
+    border-color: var(--amber);
+    color: var(--cocoa);
+    background: #FFF3DC;
+  }
+  .step-btn.active .num {
+    background: var(--amber);
+    color: #fff;
+  }
+  .step-btn.done {
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .step-btn.done .num {
+    background: var(--green);
+    color: #fff;
+  }
+
+  /* =============================================
+     CONTENEDOR PRINCIPAL
+  ============================================= */
+  .main-content {
+    padding: 1rem 1.25rem 6rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* =============================================
+     CARDS / MÓDULOS
+  ============================================= */
+  .module-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    display: none;
+    animation: fadeUp .35s ease both;
+  }
+  .module-card.visible { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+  }
+  .module-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .module-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .module-subtitle {
+    font-size: .78rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Colores de iconos por módulo */
+  .ic-1 { background: #FFF3DC; color: var(--amber-d); }
+  .ic-2 { background: #E8F8EE; color: var(--green); }
+  .ic-3 { background: #EEF4FF; color: var(--sky); }
+  .ic-4 { background: #F3EEFF; color: #8B5CF6; }
+  .ic-5 { background: #FFF3DC; color: var(--amber-d); }
+  .ic-6 { background: #FFEEEE; color: var(--red); }
+
+  /* =============================================
+     FORMULARIOS
+  ============================================= */
+  .form-label {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--cocoa-m);
+    margin-bottom: .35rem;
+  }
+  .form-control, .form-select {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: .88rem;
+    padding: .55rem .85rem;
+    background: var(--cream);
+    color: var(--cocoa);
+    transition: border-color .2s;
+  }
+  .form-control:focus, .form-select:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(245,166,35,.15);
+    background: #fff;
+    outline: none;
+  }
+
+  /* =============================================
+     BOTÓN EJEMPLO
+  ============================================= */
+  .btn-ejemplo {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: transparent;
+    border: 1.5px dashed var(--amber);
+    color: var(--amber-d);
+    border-radius: 8px;
+    font-size: .78rem;
+    font-weight: 600;
+    padding: .4rem .8rem;
+    cursor: pointer;
+    transition: background .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-ejemplo:hover { background: #FFF3DC; }
+
+  /* =============================================
+     MODAL EJEMPLO
+  ============================================= */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(62,31,0,.45);
+    z-index: 9000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.75rem;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+    animation: fadeUp .25s ease both;
+    border-top: 5px solid var(--amber);
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--border);
+    border: none;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cocoa);
+  }
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: .25rem;
+    color: var(--cocoa);
+  }
+  .modal-tag {
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--amber-d);
+    margin-bottom: 1rem;
+  }
+  .ejemplo-item {
+    display: flex;
+    gap: .6rem;
+    margin-bottom: .65rem;
+    font-size: .84rem;
+    line-height: 1.4;
+  }
+  .ejemplo-item .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .ejemplo-key { font-weight: 600; color: var(--cocoa-m); }
+
+  /* =============================================
+     RESULTADO FINANCIERO
+  ============================================= */
+  .result-card {
+    background: linear-gradient(135deg, var(--cocoa), var(--cocoa-m));
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    margin-top: .75rem;
+    display: none;
+  }
+  .result-card.show { display: block; }
+  .result-label {
+    font-size: .75rem;
+    opacity: .7;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .result-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--amber);
+  }
+  .result-note { font-size: .78rem; opacity: .7; margin-top: .25rem; }
+
+  /* =============================================
+     FLUJOGRAMA
+  ============================================= */
+  /* Old list styles kept for fallback */
+  .flujo-list { list-style: none; padding: 0; margin: 0; }
+  .flujo-item { display: flex; align-items: flex-start; gap: .75rem; padding: .6rem 0; border-bottom: 1px dashed var(--border); }
+  .flujo-item:last-child { border: none; }
+  .flujo-num { width: 26px; height: 26px; border-radius: 8px; background: var(--amber); color: var(--cocoa); font-weight: 700; font-size: .75rem; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .flujo-text { flex: 1; font-size: .86rem; padding-top: 3px; }
+  .flujo-del { background: none; border: none; color: var(--red); font-size: 1rem; cursor: pointer; padding: 0 .25rem; }
+  .flujo-arrow { text-align: center; font-size: .85rem; color: var(--muted); padding: .15rem 0; }
+
+  /* =============================================
+     MÓDULO 4 — TABLAS DE PRODUCCIÓN
+  ============================================= */
+  .tec-section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .88rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--cocoa), var(--cocoa-m));
+    border-radius: 8px;
+    padding: .45rem .85rem;
+    margin: 1.1rem 0 .65rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .tec-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    margin-bottom: .75rem;
+    font-size: .82rem;
+  }
+  .tec-table thead tr { background: var(--amber); }
+  .tec-table thead th {
+    padding: .45rem .6rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--cocoa);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .tec-table tbody tr { background: #fff; }
+  .tec-table tbody tr:nth-child(even) { background: var(--cream); }
+  .tec-table tbody td {
+    padding: .3rem .5rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .tec-table tbody tr:last-child td { border-bottom: none; }
+  .tec-table .tec-input {
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    padding: .25rem .45rem;
+    font-size: .8rem;
+    width: 100%;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cocoa);
+    transition: border-color .18s, background .18s;
+    min-width: 60px;
+  }
+  .tec-table .tec-input:focus {
+    outline: none;
+    border-color: var(--amber);
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(245,166,35,.15);
+  }
+  .tec-table .tec-input::placeholder { color: var(--muted); font-size: .75rem; }
+  .tec-num-cell {
+    width: 28px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: .75rem;
+  }
+  .tec-del-btn {
+    background: none;
+    border: none;
+    color: var(--red);
+    cursor: pointer;
+    font-size: .9rem;
+    padding: 0 .2rem;
+    line-height: 1;
+  }
+  .tec-add-btn {
+    background: transparent;
+    border: 1.5px dashed var(--amber);
+    color: var(--amber-d);
+    border-radius: 8px;
+    font-size: .78rem;
+    font-weight: 600;
+    padding: .35rem .75rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-bottom: .5rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .18s;
+  }
+  .tec-add-btn:hover { background: #FFF3DC; }
+
+  /* Procesos grid */
+  .procesos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .65rem;
+    margin-bottom: .75rem;
+  }
+  .proceso-card {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .proceso-card-header {
+    padding: .45rem .75rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .pc-operativo  .proceso-card-header { background: #002060; color: #fff; }
+  .pc-admin      .proceso-card-header { background: #375623; color: #fff; }
+  .pc-comercial  .proceso-card-header { background: #7B3F00; color: #fff; }
+  .proceso-card-body {
+    padding: .6rem .75rem;
+    background: var(--cream);
+  }
+  .proceso-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    margin-bottom: .35rem;
+    font-size: .82rem;
+  }
+  .proceso-item .pi-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .pc-operativo  .pi-dot { background: #002060; }
+  .pc-admin      .pi-dot { background: #375623; }
+  .pc-comercial  .pi-dot { background: #7B3F00; }
+  .proceso-item input {
+    flex: 1;
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    padding: .22rem .45rem;
+    font-size: .8rem;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cocoa);
+    transition: border-color .18s, background .18s;
+  }
+  .proceso-item input:focus {
+    outline: none;
+    border-color: var(--amber);
+    background: #fff;
+  }
+
+  /* Plano upload */
+  .plano-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    background: var(--cream);
+    margin-bottom: .75rem;
+  }
+  .plano-upload-area:hover { border-color: var(--amber); background: #FFF9F0; }
+  #plano-preview {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+    display: none;
+    margin: 0 auto;
+  }
+
+  /* =============================================
+     FLUJOGRAMA SVG VISUAL
+  ============================================= */
+  .flujo-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+  }
+  .flujo-svg-container {
+    display: flex;
+    justify-content: center;
+  }
+  #flujo-svg {
+    font-family: 'DM Sans', sans-serif;
+    display: block;
+  }
+  /* Entrada input */
+  .flujo-input-row {
+    display: flex;
+    gap: .5rem;
+    margin-top: .5rem;
+    margin-bottom: 1rem;
+  }
+
+  /* =============================================
+     MATRIZ DE RIESGOS
+  ============================================= */
+  .riesgo-card {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: .75rem;
+    position: relative;
+    background: var(--cream);
+  }
+  .riesgo-badge {
+    display: inline-block;
+    padding: .2rem .6rem;
+    border-radius: 99px;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .nivel-alto   { background: #FFE5E0; color: var(--red); }
+  .nivel-medio  { background: #FFF3DC; color: var(--amber-d); }
+  .nivel-bajo   { background: #E8F8EE; color: var(--green); }
+
+  /* =============================================
+     BOTONES ACCIÓN
+  ============================================= */
+  .btn-primary-custom {
+    background: linear-gradient(135deg, var(--amber-d), var(--amber));
+    color: var(--cocoa);
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    padding: .65rem 1.4rem;
+    cursor: pointer;
+    transition: opacity .2s, transform .1s;
+    display: inline-flex; align-items: center; gap: .5rem;
+  }
+  .btn-primary-custom:hover { opacity: .9; transform: translateY(-1px); }
+  .btn-outline-custom {
+    background: transparent;
+    color: var(--cocoa-m);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    padding: .65rem 1.4rem;
+    cursor: pointer;
+    transition: background .2s;
+    display: inline-flex; align-items: center; gap: .5rem;
+  }
+  .btn-outline-custom:hover { background: var(--border); }
+
+  /* =============================================
+     BARRA INFERIOR NAVEGACIÓN
+  ============================================= */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 1.5px solid var(--border);
+    padding: .75rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 -4px 20px rgba(62,31,0,.07);
+  }
+  .step-indicator {
+    font-size: .78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* =============================================
+     LOGO UPLOAD
+  ============================================= */
+  .logo-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    background: var(--cream);
+  }
+  .logo-upload-area:hover { border-color: var(--amber); background: #FFF9F0; }
+  .logo-preview {
+    max-width: 140px;
+    max-height: 90px;
+    border-radius: 8px;
+    display: none;
+    margin: 0 auto;
+  }
+
+  /* =============================================
+     RESUMEN / EXPORTACIÓN
+  ============================================= */
+  .summary-section {
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: .75rem;
+  }
+  .summary-section h6 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--amber-d);
+    margin-bottom: .5rem;
+  }
+  .summary-row {
+    display: flex;
+    gap: .5rem;
+    font-size: .83rem;
+    margin-bottom: .25rem;
+  }
+  .summary-row strong { min-width: 140px; flex-shrink: 0; color: var(--cocoa-m); }
+
+  /* =============================================
+     TOASTS
+  ============================================= */
+  .toast-msg {
+    position: fixed;
+    bottom: 5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--cocoa);
+    color: #fff;
+    padding: .55rem 1.25rem;
+    border-radius: 99px;
+    font-size: .82rem;
+    font-weight: 600;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .toast-msg.show { opacity: 1; }
+
+  /* =============================================
+     LOGO HEADER
+  ============================================= */
+  .logo-choco {
+    width: 40px; height: 40px;
+    background: var(--amber);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  /* =============================================
+     INDICADORES FINANCIEROS
+  ============================================= */
+  .indicator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .65rem;
+    margin-top: .75rem;
+  }
+  .indicator-box {
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: .75rem;
+    text-align: center;
+  }
+  .indicator-box .val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--cocoa);
+  }
+  .indicator-box .lbl {
+    font-size: .72rem;
+    color: var(--muted);
+    margin-top: .1rem;
+  }
+
+  /* =============================================
+     VALORES CHIPS
+  ============================================= */
+  .valor-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    background: #FFF3DC;
+    border: 1.5px solid var(--amber);
+    color: var(--amber-d);
+    border-radius: 99px;
+    padding: .22rem .7rem;
+    font-size: .74rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    animation: fadeUp .2s ease both;
+  }
+
+  /* =============================================
+     TABLA OBJETIVOS ESTRATÉGICOS
+  ============================================= */
+  .obj-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    margin-bottom: .5rem;
+  }
+  .obj-table thead tr {
+    background: var(--cocoa);
+    color: #fff;
+  }
+  .obj-table thead th {
+    padding: .6rem .85rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .obj-table thead th:first-child { width: 36%; }
+  .obj-table tbody tr { background: #fff; transition: background .15s; }
+  .obj-table tbody tr:nth-child(even) { background: var(--cream); }
+  .obj-table tbody tr:hover { background: #FFF9F0; }
+  .obj-table tbody td {
+    padding: .5rem .85rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .obj-table tbody tr:last-child td { border-bottom: none; }
+  .obj-area-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .74rem;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    padding: .2rem .55rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  .obj-input {
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    padding: .38rem .6rem;
+    font-size: .82rem;
+    width: 100%;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cocoa);
+    transition: border-color .2s, background .2s;
+  }
+  .obj-input:focus {
+    outline: none;
+    border-color: var(--amber);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(245,166,35,.12);
+  }
+  .obj-input::placeholder { color: var(--muted); font-size: .78rem; }
+
+  /* =============================================
+     FODA GRID
+  ============================================= */
+  .foda-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .65rem;
+    margin-bottom: 1rem;
+  }
+  .foda-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+  }
+  .foda-f { border-color: #2A9D5C; }
+  .foda-o { border-color: #3B82F6; }
+  .foda-d { border-color: #F5A623; }
+  .foda-a { border-color: #E05C45; }
+
+  .foda-header {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .5rem .7rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    flex-wrap: wrap;
+  }
+  .foda-f .foda-header { background: #2A9D5C; color: #fff; }
+  .foda-o .foda-header { background: #3B82F6; color: #fff; }
+  .foda-d .foda-header { background: #F5A623; color: var(--cocoa); }
+  .foda-a .foda-header { background: #E05C45; color: #fff; }
+
+  .foda-icon { font-size: 1rem; }
+  .foda-tag {
+    font-size: .62rem;
+    font-weight: 500;
+    opacity: .75;
+    letter-spacing: .03em;
+    text-transform: none;
+    font-family: 'DM Sans', sans-serif;
+    margin-left: auto;
+  }
+  .foda-area {
+    border: none;
+    resize: vertical;
+    min-height: 90px;
+    width: 100%;
+    padding: .6rem .7rem;
+    font-size: .8rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cocoa);
+    background: var(--cream);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .foda-area:focus {
+    outline: none;
+    background: #fff;
+  }
+  .foda-chips {
+    padding: .35rem .6rem .5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    background: var(--cream);
+    min-height: 0;
+  }
+  .foda-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    border-radius: 99px;
+    padding: .15rem .55rem;
+    font-size: .68rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    animation: fadeUp .18s ease both;
+    white-space: nowrap;
+  }
+  .chip-f { background: #E8F8EE; color: #1a7a44; }
+  .chip-o { background: #EEF4FF; color: #1d4ed8; }
+  .chip-d { background: #FFF3DC; color: #b45309; }
+  .chip-a { background: #FFEEEE; color: #b91c1c; }
+
+  /* =============================================
+     RESPONSIVE AJUSTES
+  ============================================= */
+  @media (min-width: 540px) {
+    .app-title { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header class="app-header">
+  <div class="d-flex align-items-center gap-3 mb-2">
+    <div class="logo-choco">🍫</div>
+    <div>
+      <div class="badge-sector">EdTech · Plan de Negocios</div>
+    </div>
+  </div>
+  <h1 class="app-title">EmprendeUESER<br><span>Mi Plan de Negocios</span></h1>
+  <p class="app-subtitle">Construye tu plan paso a paso. Referencia: ChocoAmaranto S.A.S.</p>
+</header>
+
+<!-- ============================================================
+     BARRA DE PROGRESO GENERAL
+============================================================ -->
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Progreso general</span>
+    <span id="pct-label">0%</span>
+  </div>
+  <div class="progress">
+    <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     STEPPER NAV
+============================================================ -->
+<nav class="stepper-nav" id="stepper-nav">
+  <button class="step-btn active" data-step="1" onclick="goToStep(1)">
+    <span class="num">1</span> Identidad
+  </button>
+  <button class="step-btn" data-step="2" onclick="goToStep(2)">
+    <span class="num">2</span> Producto
+  </button>
+  <button class="step-btn" data-step="3" onclick="goToStep(3)">
+    <span class="num">3</span> Mercado
+  </button>
+  <button class="step-btn" data-step="4" onclick="goToStep(4)">
+    <span class="num">4</span> Técnico
+  </button>
+  <button class="step-btn" data-step="5" onclick="goToStep(5)">
+    <span class="num">5</span> Financiero
+  </button>
+  <button class="step-btn" data-step="6" onclick="goToStep(6)">
+    <span class="num">6</span> Riesgos
+  </button>
+  <button class="step-btn" data-step="7" onclick="goToStep(7)">
+    <span class="num">7</span> Resumen
+  </button>
+</nav>
+
+<!-- ============================================================
+     CONTENIDO PRINCIPAL
+============================================================ -->
+<main class="main-content">
+
+  <!-- ── MÓDULO 1: IDENTIDAD CORPORATIVA ─────────────────── -->
+  <div class="module-card visible" id="mod-1">
+    <div class="module-header">
+      <div class="module-icon ic-1">🏢</div>
+      <div>
+        <p class="module-title">Identidad Corporativa</p>
+        <p class="module-subtitle">Módulo 1 — Quiénes somos</p>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Nombre Comercial de la Empresa *</label>
+      <input type="text" class="form-control" id="m1-nombre" placeholder="Ej: ChocoAmaranto" oninput="saveAndUpdate()">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Razón Social *</label>
+      <input type="text" class="form-control" id="m1-razon" placeholder="Ej: ChocoAmaranto S.A.S." oninput="saveAndUpdate()">
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Sector</label>
+        <select class="form-select" id="m1-sector" onchange="saveAndUpdate()">
+          <option value="">Seleccionar...</option>
+          <option value="Industrial">Industrial</option>
+          <option value="Comercial">Comercial</option>
+          <option value="Servicios">Servicios</option>
+          <option value="Agropecuario">Agropecuario</option>
+          <option value="Tecnología">Tecnología</option>
+        </select>
+      </div>
+      <div class="col-6">
+        <label class="form-label">Tipo de Empresa</label>
+        <select class="form-select" id="m1-tipo" onchange="saveAndUpdate()">
+          <option value="">Seleccionar...</option>
+          <option value="S.A.S.">S.A.S.</option>
+          <option value="S.A.">S.A.</option>
+          <option value="Cía. Ltda.">Cía. Ltda.</option>
+          <option value="Unipersonal">Unipersonal</option>
+        </select>
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Provincia</label>
+        <input type="text" class="form-control" id="m1-provincia" placeholder="Ej: Guayas" oninput="saveAndUpdate()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Cantón</label>
+        <input type="text" class="form-control" id="m1-canton" placeholder="Ej: Playas" oninput="saveAndUpdate()">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Dirección</label>
+      <input type="text" class="form-control" id="m1-direccion" placeholder="Ej: Sixto Chang y Aurelio Yépez" oninput="saveAndUpdate()">
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Teléfono</label>
+        <input type="text" class="form-control" id="m1-tel" placeholder="0998030840" oninput="saveAndUpdate()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" id="m1-email" placeholder="empresa@mail.com" oninput="saveAndUpdate()">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Logo de la empresa</label>
+      <div class="logo-upload-area" onclick="document.getElementById('logo-input').click()">
+        <img id="logo-preview" class="logo-preview" alt="Logo preview">
+        <div id="logo-placeholder">
+          <div style="font-size:1.8rem">🖼️</div>
+          <div style="font-size:.8rem; color:var(--muted); margin-top:.3rem">Haz clic para subir tu logo</div>
+          <div style="font-size:.72rem; color:var(--muted)">PNG, JPG · Max 2MB</div>
+        </div>
+      </div>
+      <input type="file" id="logo-input" accept="image/*" style="display:none" onchange="handleLogo(event)">
+    </div>
+
+    <!-- MISIÓN / VISIÓN / VALORES -->
+    <hr style="border-color:var(--border);margin:1.25rem 0 1rem">
+    <p class="form-label mb-1" style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--cocoa)">
+      🧭 Filosofía Empresarial
+    </p>
+    <div class="mb-3">
+      <label class="form-label">Misión <span style="color:var(--muted);font-weight:400">(¿Para qué existimos?)</span></label>
+      <textarea class="form-control" id="m1-mision" rows="2"
+        placeholder="Ej: Producir snacks saludables con ingredientes andinos que mejoren la nutrición de los ecuatorianos..."
+        oninput="saveAndUpdate()"></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Visión <span style="color:var(--muted);font-weight:400">(¿Dónde queremos llegar?)</span></label>
+      <textarea class="form-control" id="m1-vision" rows="2"
+        placeholder="Ej: Ser la marca líder de snacks saludables andinos en Ecuador y expandirnos a 3 países de la región para 2030..."
+        oninput="saveAndUpdate()"></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Valores Corporativos <span style="color:var(--muted);font-weight:400">(separa con comas)</span></label>
+      <input type="text" class="form-control" id="m1-valores"
+        placeholder="Ej: Honestidad, Innovación, Responsabilidad social, Calidad, Sostenibilidad"
+        oninput="saveAndUpdate();renderValores()">
+      <div id="valores-chips" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem"></div>
+    </div>
+
+    <!-- CUADRO DE OBJETIVOS ESTRATÉGICOS -->
+    <hr style="border-color:var(--border);margin:1.25rem 0 1rem">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <p class="form-label mb-0" style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--cocoa)">
+        🎯 Objetivos Estratégicos por Área
+      </p>
+      <button class="btn-ejemplo" style="font-size:.72rem;padding:.3rem .65rem" onclick="openModal('mod1obj')">
+        <i class="bi bi-lightbulb-fill"></i> Ver ejemplo
+      </button>
+    </div>
+    <p style="font-size:.76rem;color:var(--muted);margin-bottom:.75rem">
+      Define el objetivo principal de cada área clave de tu empresa.
+    </p>
+    <div id="objetivos-table"></div>
+
+    <button class="btn-ejemplo" onclick="openModal('mod1')">
+      <i class="bi bi-lightbulb-fill"></i> Ver ejemplo ChocoAmaranto
+    </button>
+  </div>
+
+  <!-- ── MÓDULO 2: OPORTUNIDAD Y PRODUCTO ────────────────── -->
+  <div class="module-card" id="mod-2">
+    <div class="module-header">
+      <div class="module-icon ic-2">🌿</div>
+      <div>
+        <p class="module-title">Oportunidad y Producto</p>
+        <p class="module-subtitle">Módulo 2 — ¿Qué vendemos y por qué?</p>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">La Oportunidad (demanda insatisfecha) *</label>
+      <textarea class="form-control" id="m2-oportunidad" rows="3"
+        placeholder="Describe el problema o necesidad del mercado que tu producto resuelve..."
+        oninput="saveAndUpdate()"></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Descripción del Producto *</label>
+      <textarea class="form-control" id="m2-producto" rows="3"
+        placeholder="Características, materiales, presentación, peso/tamaño..."
+        oninput="saveAndUpdate()"></textarea>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Presentación / Formato</label>
+        <input type="text" class="form-control" id="m2-presentacion" placeholder="Ej: 50g" oninput="saveAndUpdate()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Categoría de Producto</label>
+        <input type="text" class="form-control" id="m2-categoria" placeholder="Ej: Snack saludable" oninput="saveAndUpdate()">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Monto Solicitado (Crédito / Inversión)</label>
+      <div class="input-group">
+        <span class="input-group-text" style="border:1.5px solid var(--border);border-right:none;background:var(--cream);font-size:.82rem">USD $</span>
+        <input type="number" class="form-control" id="m2-monto" placeholder="25000" oninput="saveAndUpdate()">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Destino de los Fondos</label>
+      <textarea class="form-control" id="m2-destino" rows="2"
+        placeholder="Ej: 70% maquinaria, 30% capital de trabajo..."
+        oninput="saveAndUpdate()"></textarea>
+    </div>
+
+    <!-- CARACTERISTICAS ADICIONALES DEL PRODUCTO -->
+    <hr style="border-color:var(--border);margin:1.25rem 0 1rem">
+    <p class="form-label mb-1" style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--cocoa)">
+      🔬 Características del Producto
+    </p>
+
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Ingrediente / Material Principal</label>
+        <input type="text" class="form-control" id="m2-ingrediente"
+          placeholder="Ej: 60% cacao orgánico" oninput="saveAndUpdate()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Ingredientes Secundarios</label>
+        <input type="text" class="form-control" id="m2-secundarios"
+          placeholder="Ej: Amaranto, quinua pop, estevia" oninput="saveAndUpdate()">
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Vida útil / Durabilidad</label>
+        <input type="text" class="form-control" id="m2-vida-util"
+          placeholder="Ej: 12 meses" oninput="saveAndUpdate()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Tipo de Empaque</label>
+        <input type="text" class="form-control" id="m2-empaque"
+          placeholder="Ej: Celulosa compostable 100%" oninput="saveAndUpdate()">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Ventaja Diferenciadora / Propuesta de Valor</label>
+      <textarea class="form-control" id="m2-ventaja" rows="2"
+        placeholder="Ej: Único snack andino sin sellos de advertencia nutricional, con empaque 100% compostable..."
+        oninput="saveAndUpdate()"></textarea>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Registro Sanitario / Permiso</label>
+        <input type="text" class="form-control" id="m2-registro"
+          placeholder="Ej: En trámite ARCSA" oninput="saveAndUpdate()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Norma / Certificación</label>
+        <input type="text" class="form-control" id="m2-norma"
+          placeholder="Ej: NTE INEN 2 217, ISO 22000" oninput="saveAndUpdate()">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Capacidad de Producción Mensual</label>
+      <div class="input-group">
+        <input type="number" class="form-control" id="m2-cap-prod"
+          placeholder="Ej: 8000" oninput="saveAndUpdate()">
+        <span class="input-group-text" style="border:1.5px solid var(--border);border-left:none;background:var(--cream);font-size:.82rem">unidades/mes</span>
+      </div>
+    </div>
+
+    <button class="btn-ejemplo" onclick="openModal('mod2')">
+      <i class="bi bi-lightbulb-fill"></i> Ver ejemplo ChocoAmaranto
+    </button>
+  </div>
+
+  <!-- ── MÓDULO 3: ANÁLISIS DE MERCADO ───────────────────── -->
+  <div class="module-card" id="mod-3">
+    <div class="module-header">
+      <div class="module-icon ic-3">📊</div>
+      <div>
+        <p class="module-title">Análisis de Mercado</p>
+        <p class="module-subtitle">Módulo 3 — ¿A quién y contra quién?</p>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Mercado Objetivo — SOM *</label>
+      <textarea class="form-control" id="m3-som" rows="3"
+        placeholder="Describe edad, género, ubicación, nivel socioeconómico y hábitos de tu cliente ideal..."
+        oninput="saveAndUpdate()"></textarea>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Tamaño de muestra (encuesta)</label>
+        <input type="number" class="form-control" id="m3-muestra" placeholder="384" oninput="saveAndUpdate()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">% dispuesto a pagar precio premium</label>
+        <div class="input-group">
+          <input type="number" class="form-control" id="m3-pct-premium" placeholder="65" oninput="saveAndUpdate()">
+          <span class="input-group-text" style="border:1.5px solid var(--border);border-left:none;background:var(--cream);font-size:.82rem">%</span>
+        </div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Canal de Distribución</label>
+      <textarea class="form-control" id="m3-canales" rows="2"
+        placeholder="Ej: Canal moderno (supermercados), Canal directo (e-commerce)..."
+        oninput="saveAndUpdate()"></textarea>
+    </div>
+
+    <p class="form-label mt-2 mb-2">Análisis de Competencia</p>
+    <div id="competidores-list">
+      <!-- se renderizan dinámicamente -->
+    </div>
+    <button class="btn-outline-custom mt-1 mb-3" style="font-size:.8rem;padding:.45rem 1rem" onclick="addCompetidor()">
+      <i class="bi bi-plus-circle"></i> Agregar competidor
+    </button>
+
+    <!-- ANÁLISIS FODA -->
+    <hr style="border-color:var(--border);margin:1.25rem 0 1rem">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <p class="form-label mb-0" style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--cocoa)">
+        🔷 Análisis FODA del Negocio
+      </p>
+      <button class="btn-ejemplo" style="font-size:.72rem;padding:.3rem .65rem" onclick="openModal('mod3foda')">
+        <i class="bi bi-lightbulb-fill"></i> Ver ejemplo
+      </button>
+    </div>
+    <p style="font-size:.76rem;color:var(--muted);margin-bottom:.85rem">
+      Ingresa un elemento por línea en cada cuadrante. Sé específico y honesto.
+    </p>
+
+    <div class="foda-grid">
+      <!-- FORTALEZAS -->
+      <div class="foda-card foda-f">
+        <div class="foda-header">
+          <span class="foda-icon">💪</span>
+          <span>FORTALEZAS</span>
+          <span class="foda-tag">Interno · Positivo</span>
+        </div>
+        <textarea class="foda-area" id="foda-f"
+          placeholder="• Conocimiento de negocios&#10;• Experiencia en formulación de proyectos&#10;• ..."
+          oninput="saveAndUpdate();renderFodaChips('f',this.value)"></textarea>
+        <div class="foda-chips" id="chips-f"></div>
+      </div>
+      <!-- OPORTUNIDADES -->
+      <div class="foda-card foda-o">
+        <div class="foda-header">
+          <span class="foda-icon">🚀</span>
+          <span>OPORTUNIDADES</span>
+          <span class="foda-tag">Externo · Positivo</span>
+        </div>
+        <textarea class="foda-area" id="foda-o"
+          placeholder="• Créditos de BanEcuador&#10;• Créditos en bancos privados&#10;• ..."
+          oninput="saveAndUpdate();renderFodaChips('o',this.value)"></textarea>
+        <div class="foda-chips" id="chips-o"></div>
+      </div>
+      <!-- DEBILIDADES -->
+      <div class="foda-card foda-d">
+        <div class="foda-header">
+          <span class="foda-icon">⚠️</span>
+          <span>DEBILIDADES</span>
+          <span class="foda-tag">Interno · Negativo</span>
+        </div>
+        <textarea class="foda-area" id="foda-d"
+          placeholder="• Bajo presupuesto inicial&#10;• Poca experiencia en distribución&#10;• ..."
+          oninput="saveAndUpdate();renderFodaChips('d',this.value)"></textarea>
+        <div class="foda-chips" id="chips-d"></div>
+      </div>
+      <!-- AMENAZAS -->
+      <div class="foda-card foda-a">
+        <div class="foda-header">
+          <span class="foda-icon">🌩️</span>
+          <span>AMENAZAS</span>
+          <span class="foda-tag">Externo · Negativo</span>
+        </div>
+        <textarea class="foda-area" id="foda-a"
+          placeholder="• El aumento de la crisis económica&#10;• Competencia de marcas internacionales&#10;• ..."
+          oninput="saveAndUpdate();renderFodaChips('a',this.value)"></textarea>
+        <div class="foda-chips" id="chips-a"></div>
+      </div>
+    </div>
+
+    <button class="btn-ejemplo" onclick="openModal('mod3')">
+      <i class="bi bi-lightbulb-fill"></i> Ver ejemplo ChocoAmaranto
+    </button>
+  </div>
+
+  <!-- ── MÓDULO 4: PLAN TÉCNICO ───────────────────────────── -->
+  <div class="module-card" id="mod-4">
+    <div class="module-header">
+      <div class="module-icon ic-4">⚙️</div>
+      <div>
+        <p class="module-title">Plan Técnico</p>
+        <p class="module-subtitle">Módulo 4 — Flujograma de procesos</p>
+      </div>
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Ubicación de la Planta / Local</label>
+        <input type="text" class="form-control" id="m4-ubicacion" placeholder="Ej: Vía a Daule, Guayas" oninput="saveAndUpdate()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Tamaño / Área (m²)</label>
+        <input type="number" class="form-control" id="m4-area" placeholder="120" oninput="saveAndUpdate()">
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Capacidad instalada (unid/mes)</label>
+        <input type="number" class="form-control" id="m4-cap-instalada" placeholder="20000" oninput="saveAndUpdate()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">% Capacidad Año 1</label>
+        <div class="input-group">
+          <input type="number" class="form-control" id="m4-cap-pct" placeholder="40" oninput="saveAndUpdate()">
+          <span class="input-group-text" style="border:1.5px solid var(--border);border-left:none;background:var(--cream);font-size:.82rem">%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 4.1 OBJETIVOS DE PRODUCCIÓN ═══════════════════════ -->
+    <div class="tec-section-title">📦 Objetivos de Producción u Operativos</div>
+    <p style="font-size:.76rem;color:var(--muted);margin-bottom:.5rem">
+      Lista los productos o servicios que generará tu empresa, con su unidad y cantidad mensual.
+    </p>
+    <table class="tec-table" id="tabla-productos">
+      <thead>
+        <tr>
+          <th class="tec-num-cell">N°</th>
+          <th>Producto / Servicio</th>
+          <th>Unidad</th>
+          <th>Cant./Mes</th>
+          <th style="width:28px"></th>
+        </tr>
+      </thead>
+      <tbody id="tbody-productos"></tbody>
+    </table>
+    <button class="tec-add-btn" onclick="addProducto()">
+      <i class="bi bi-plus-circle"></i> Agregar producto
+    </button>
+
+    <!-- ══ 4.2 RECURSOS MATERIALES ══════════════════════════════ -->
+    <div class="tec-section-title">🧱 Recursos Materiales Necesarios</div>
+    <table class="tec-table" id="tabla-recursos">
+      <thead>
+        <tr>
+          <th class="tec-num-cell">N°</th>
+          <th>Recurso / Material</th>
+          <th>Detalle/Marca</th>
+          <th>Cantidad</th>
+          <th>Unidad</th>
+          <th style="width:28px"></th>
+        </tr>
+      </thead>
+      <tbody id="tbody-recursos"></tbody>
+    </table>
+    <button class="tec-add-btn" onclick="addRecurso()">
+      <i class="bi bi-plus-circle"></i> Agregar recurso
+    </button>
+
+    <!-- ══ 4.3 ACTIVOS FIJOS ════════════════════════════════════ -->
+    <div class="tec-section-title">🏭 3.3 Activos Fijos</div>
+    <table class="tec-table" id="tabla-activos">
+      <thead>
+        <tr>
+          <th class="tec-num-cell">N°</th>
+          <th>Activo Fijo</th>
+          <th>Área</th>
+          <th>Característica Técnica</th>
+          <th>Cant.</th>
+          <th style="width:28px"></th>
+        </tr>
+      </thead>
+      <tbody id="tbody-activos"></tbody>
+    </table>
+    <button class="tec-add-btn" onclick="addActivo()">
+      <i class="bi bi-plus-circle"></i> Agregar activo
+    </button>
+
+    <!-- ══ 4.4 PROCESOS ═════════════════════════════════════════ -->
+    <div class="tec-section-title">🔄 Proceso de Producción / Ciclo del Servicio</div>
+    <p style="font-size:.76rem;color:var(--muted);margin-bottom:.65rem">
+      Completa las actividades de cada tipo de proceso. Puedes agregar o editar cada ítem.
+    </p>
+    <div class="procesos-grid" id="procesos-grid">
+      <!-- renderizado dinámicamente -->
+    </div>
+
+    <!-- ══ 4.5 PLANO DE LA PLANTA ═══════════════════════════════ -->
+    <div class="tec-section-title">🗺️ Plano de la Planta / Local</div>
+    <div class="plano-upload-area" onclick="document.getElementById('plano-input').click()">
+      <img id="plano-preview" alt="Plano de la planta">
+      <div id="plano-placeholder">
+        <div style="font-size:1.8rem">🏗️</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">Haz clic para subir el plano de tu planta o local</div>
+        <div style="font-size:.72rem;color:var(--muted)">PNG, JPG · Máx. 3MB</div>
+      </div>
+    </div>
+    <input type="file" id="plano-input" accept="image/*" style="display:none" onchange="handlePlano(event)">
+
+    <!-- ══ 4.6 FLUJOGRAMA ═══════════════════════════════════════ -->
+    <label class="form-label">Flujograma de Proceso Productivo</label>
+    <p style="font-size:.77rem;color:var(--muted);margin-bottom:.75rem">
+      Agrega los pasos del proceso. El flujograma se dibuja automáticamente con rectángulos de actividad y rombos de control de calidad.
+    </p>
+
+    <!-- INPUT -->
+    <div class="flujo-input-row">
+      <input type="text" class="form-control" id="flujo-input"
+        placeholder="Ej: Recepción de materia prima"
+        style="font-size:.84rem"
+        onkeydown="if(event.key==='Enter')addFlujo()">
+      <button class="btn-primary-custom" style="padding:.5rem .9rem;font-size:.82rem;flex-shrink:0" onclick="addFlujo()">
+        <i class="bi bi-plus"></i> Agregar
+      </button>
+    </div>
+
+    <!-- PASOS LISTADOS (editable) -->
+    <div id="flujo-steps-list" style="margin-bottom:1rem"></div>
+
+    <!-- FLUJOGRAMA SVG -->
+    <div class="flujo-wrap">
+      <div class="flujo-svg-container">
+        <svg id="flujo-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <button class="btn-ejemplo" onclick="openModal('mod4')">
+      <i class="bi bi-lightbulb-fill"></i> Ver ejemplo ChocoAmaranto
+    </button>
+  </div>
+
+  <!-- ── MÓDULO 5: ESTRUCTURA FINANCIERA ─────────────────── -->
+  <div class="module-card" id="mod-5">
+    <div class="module-header">
+      <div class="module-icon ic-5">💰</div>
+      <div>
+        <p class="module-title">Estructura Financiera</p>
+        <p class="module-subtitle">Módulo 5 — Números que importan</p>
+      </div>
+    </div>
+
+    <p class="form-label mb-2">Presupuesto de Inversión Inicial</p>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Aporte Propio (USD)</label>
+        <input type="number" class="form-control" id="m5-aporte" placeholder="6500" oninput="saveAndUpdate();calcFinanciero()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Crédito Bancario (USD)</label>
+        <input type="number" class="form-control" id="m5-credito" placeholder="25000" oninput="saveAndUpdate();calcFinanciero()">
+      </div>
+    </div>
+
+    <hr style="border-color:var(--border)">
+
+    <!-- ══ TABLA MATERIA PRIMA ═══════════════════════════════ -->
+    <div class="d-flex align-items-center justify-content-between mb-1">
+      <p class="form-label mb-0" style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--cocoa)">
+        🧪 Estructura de Costo — Materia Prima
+      </p>
+      <button class="btn-ejemplo" style="font-size:.72rem;padding:.3rem .65rem" onclick="openModal('mod5mp')">
+        <i class="bi bi-lightbulb-fill"></i> Ver ejemplo
+      </button>
+    </div>
+    <p style="font-size:.76rem;color:var(--muted);margin-bottom:.65rem">
+      Ingresa cada insumo. El <strong>Precio Unitario</strong> se calcula automáticamente
+      (Precio ÷ Cantidades producidas). La suma total se vuelca al Costo Unitario.
+    </p>
+
+    <!-- Tabla -->
+    <div style="overflow-x:auto;margin-bottom:.5rem">
+      <table class="tec-table" style="min-width:560px">
+        <thead>
+          <tr>
+            <th style="width:28px">N°</th>
+            <th>Producto / Insumo</th>
+            <th>Presentación</th>
+            <th>Precio ($)</th>
+            <th>Cant. Producidas</th>
+            <th style="background:var(--cocoa-m)">P. Unitario ($)</th>
+            <th style="width:28px"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody-mp"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5" style="text-align:right;padding:.45rem .6rem;font-weight:700;font-size:.8rem;color:var(--cocoa);background:var(--cream)">
+              TOTAL COSTO UNITARIO:
+            </td>
+            <td style="padding:.45rem .6rem;font-weight:800;font-size:.9rem;color:var(--amber-d);background:#FFF3DC;text-align:center" id="mp-total">
+              $0.00
+            </td>
+            <td style="background:var(--cream)"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <button class="tec-add-btn mb-3" onclick="addMpRow()">
+      <i class="bi bi-plus-circle"></i> Agregar insumo
+    </button>
+
+    <p class="form-label mb-2">Precio de Venta</p>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Costo Unitario (USD) *
+          <span style="font-size:.68rem;color:var(--green);font-weight:600" id="costo-auto-badge"></span>
+        </label>
+        <input type="number" step="0.01" class="form-control" id="m5-costo"
+          placeholder="0.65 (se llena automático)"
+          oninput="saveAndUpdate();calcFinanciero()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Precio de Venta (USD) *</label>
+        <input type="number" step="0.01" class="form-control" id="m5-precio"
+          placeholder="1.20" oninput="saveAndUpdate();calcFinanciero()">
+      </div>
+    </div>
+    <!-- ══ TABLA GASTOS FIJOS ═══════════════════════════════════ -->
+    <div class="d-flex align-items-center justify-content-between mb-1">
+      <p class="form-label mb-0" style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--cocoa)">
+        📋 Tabla de Gastos Fijos Mensuales
+      </p>
+      <button class="btn-ejemplo" style="font-size:.72rem;padding:.3rem .65rem" onclick="openModal('mod5gf')">
+        <i class="bi bi-lightbulb-fill"></i> Ver ejemplo
+      </button>
+    </div>
+    <p style="font-size:.76rem;color:var(--muted);margin-bottom:.65rem">
+      Ingresa cada rubro de gasto fijo. El total se vuelca automáticamente al campo Gastos Fijos Mensuales.
+    </p>
+    <div style="overflow-x:auto;margin-bottom:.5rem">
+      <table class="tec-table" style="min-width:320px">
+        <thead>
+          <tr>
+            <th style="width:28px">N°</th>
+            <th>Rubro / Concepto</th>
+            <th style="width:110px">Precio (USD)</th>
+            <th style="width:28px"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody-gf"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2" style="text-align:right;padding:.45rem .6rem;font-weight:700;font-size:.8rem;color:var(--cocoa);background:var(--cream)">
+              TOTAL GASTOS FIJOS:
+            </td>
+            <td style="padding:.45rem .6rem;font-weight:800;font-size:.9rem;color:var(--amber-d);background:#FFF3DC;text-align:center" id="gf-total">
+              $0.00
+            </td>
+            <td style="background:var(--cream)"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <button class="tec-add-btn mb-3" onclick="addGfRow()">
+      <i class="bi bi-plus-circle"></i> Agregar rubro
+    </button>
+
+    <!-- Campo gastos fijos (auto-llenado) -->
+    <div class="row g-2 mb-3">
+      <div class="col-12">
+        <label class="form-label">
+          Gastos Fijos Mensuales (USD) *
+          <span style="font-size:.68rem;color:var(--green);font-weight:600" id="gf-auto-badge"></span>
+        </label>
+        <input type="number" class="form-control" id="m5-gastos"
+          placeholder="Se llena automático desde la tabla"
+          oninput="saveAndUpdate();calcFinanciero()">
+      </div>
+    </div>
+
+    <!-- RESULTADO PUNTO DE EQUILIBRIO -->
+    <div class="result-card" id="peq-result">
+      <div class="result-label">Punto de Equilibrio Mensual</div>
+      <div class="result-value" id="peq-value">— unidades</div>
+      <div class="result-note" id="peq-note">Completa los campos para calcular</div>
+    </div>
+
+    <!-- INDICADORES -->
+    <div class="indicator-grid" id="indicators-grid" style="display:none">
+      <div class="indicator-box">
+        <div class="val" id="ind-margen">—</div>
+        <div class="lbl">Margen Unitario (USD)</div>
+      </div>
+      <div class="indicator-box">
+        <div class="val" id="ind-total-inv">—</div>
+        <div class="lbl">Inversión Total (USD)</div>
+      </div>
+    </div>
+
+    <hr style="border-color:var(--border);margin-top:.75rem">
+
+    <!-- ══ CANTIDAD PROYECTADA ═══════════════════════════════════ -->
+    <p class="form-label mb-1" style="font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--cocoa)">
+      📈 Proyección y Evaluación Financiera
+    </p>
+    <p style="font-size:.76rem;color:var(--muted);margin-bottom:.65rem">
+      Ingresa la cantidad de productos proyectados por mes para calcular automáticamente VAN, TIR y PRI.
+    </p>
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label">Productos Proyectados / Mes</label>
+        <input type="number" class="form-control" id="m5-proyectados"
+          placeholder="4000" oninput="saveAndUpdate();calcIndicadores()">
+      </div>
+      <div class="col-6">
+        <label class="form-label">Tasa de Descuento Anual (%)</label>
+        <input type="number" step="0.1" class="form-control" id="m5-tasa"
+          placeholder="11.5" oninput="saveAndUpdate();calcIndicadores()">
+        <div style="font-size:.7rem;color:var(--muted);margin-top:.2rem">Tasa bancaria / WACC</div>
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-4">
+        <label class="form-label">
+          VAN (USD)
+          <span style="font-size:.65rem;color:var(--green);font-weight:600" id="van-auto-badge"></span>
+        </label>
+        <input type="number" class="form-control" id="m5-van" placeholder="—" readonly
+          style="background:var(--cream);font-weight:700;color:var(--amber-d)">
+      </div>
+      <div class="col-4">
+        <label class="form-label">
+          TIR (%)
+          <span style="font-size:.65rem;color:var(--green);font-weight:600" id="tir-auto-badge"></span>
+        </label>
+        <input type="number" step="0.1" class="form-control" id="m5-tir" placeholder="—" readonly
+          style="background:var(--cream);font-weight:700;color:var(--amber-d)">
+      </div>
+      <div class="col-4">
+        <label class="form-label">
+          PRI
+          <span style="font-size:.65rem;color:var(--green);font-weight:600" id="pri-auto-badge"></span>
+        </label>
+        <input type="text" class="form-control" id="m5-pri" placeholder="—" readonly
+          style="background:var(--cream);font-weight:700;color:var(--amber-d)">
+      </div>
+    </div>
+
+    <!-- TARJETA RESULTADO INDICADORES -->
+    <div class="result-card" id="ind-result" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;text-align:center">
+        <div>
+          <div style="font-size:.68rem;opacity:.7;text-transform:uppercase;letter-spacing:.04em">VAN</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:var(--amber)" id="res-van">—</div>
+        </div>
+        <div>
+          <div style="font-size:.68rem;opacity:.7;text-transform:uppercase;letter-spacing:.04em">TIR</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:var(--amber)" id="res-tir">—</div>
+        </div>
+        <div>
+          <div style="font-size:.68rem;opacity:.7;text-transform:uppercase;letter-spacing:.04em">PRI</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:var(--amber)" id="res-pri">—</div>
+        </div>
+      </div>
+      <div style="font-size:.72rem;opacity:.6;margin-top:.5rem;text-align:center" id="ind-interpretation"></div>
+    </div>
+
+    <button class="btn-ejemplo" onclick="openModal('mod5')">
+      <i class="bi bi-lightbulb-fill"></i> Ver ejemplo ChocoAmaranto
+    </button>
+  </div>
+
+  <!-- ── MÓDULO 6: RIESGOS ────────────────────────────────── -->
+  <div class="module-card" id="mod-6">
+    <div class="module-header">
+      <div class="module-icon ic-6">⚠️</div>
+      <div>
+        <p class="module-title">Gestión de Riesgos</p>
+        <p class="module-subtitle">Módulo 6 — Anticipar y mitigar</p>
+      </div>
+    </div>
+
+    <div id="riesgos-list">
+      <!-- dinámico -->
+    </div>
+    <button class="btn-outline-custom mt-1 mb-3" style="font-size:.8rem;padding:.45rem 1rem" onclick="addRiesgo()">
+      <i class="bi bi-plus-circle"></i> Agregar riesgo
+    </button>
+
+    <button class="btn-ejemplo" onclick="openModal('mod6')">
+      <i class="bi bi-lightbulb-fill"></i> Ver ejemplo ChocoAmaranto
+    </button>
+  </div>
+
+  <!-- ── MÓDULO 7: RESUMEN / EXPORTACIÓN ─────────────────── -->
+  <div class="module-card" id="mod-7">
+    <div class="module-header">
+      <div class="module-icon" style="background:#E8F8EE;color:var(--green)">🎯</div>
+      <div>
+        <p class="module-title">Resumen del Plan</p>
+        <p class="module-subtitle">Módulo 7 — Tu plan completo</p>
+      </div>
+    </div>
+
+    <div id="summary-content">
+      <!-- generado dinámicamente -->
+    </div>
+
+    <!-- PANEL DE DESCARGA -->
+    <div class="export-panel">
+      <div class="export-panel-title">
+        <i class="bi bi-cloud-arrow-down-fill"></i> Descargar mi Plan de Negocios
+      </div>
+      <div class="export-grid-2">
+
+        <button class="export-btn export-pdf" onclick="printPlan()">
+          <div class="export-icon">📄</div>
+          <div class="export-label">PDF</div>
+          <div class="export-desc">Guardar como PDF desde el navegador</div>
+        </button>
+
+      </div>
+      <div style="margin-top:.85rem;border-top:1px solid rgba(255,255,255,.12);padding-top:.75rem">
+        <button class="export-btn export-reset" onclick="resetAll()"
+          style="width:100%;flex-direction:row;gap:.65rem;padding:.55rem .9rem;justify-content:center">
+          <div class="export-icon" style="font-size:1rem">🔄</div>
+          <div>
+            <div class="export-label" style="font-size:.78rem">Reiniciar todo</div>
+            <div class="export-desc">Borrar datos y comenzar de cero</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</main><!-- /main-content -->
+
+<!-- ============================================================
+     BARRA INFERIOR DE NAVEGACIÓN
+============================================================ -->
+<nav class="bottom-nav">
+  <button class="btn-outline-custom" id="btn-prev" onclick="prevStep()" style="font-size:.85rem;padding:.55rem 1.1rem">
+    <i class="bi bi-arrow-left"></i> Anterior
+  </button>
+  <span class="step-indicator" id="step-indicator">Paso 1 de 7</span>
+  <button class="btn-primary-custom" id="btn-next" onclick="nextStep()" style="font-size:.85rem;padding:.55rem 1.1rem">
+    Siguiente <i class="bi bi-arrow-right"></i>
+  </button>
+</nav>
+
+<!-- ============================================================
+     MODALES DE EJEMPLO
+============================================================ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-msg" id="toast"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+
+<script>
+// ===================================================
+// ESTADO GLOBAL
+// ===================================================
+let currentStep = 1;
+const TOTAL_STEPS = 7;
+let flujoSteps   = [];
+let competidores = [];
+let riesgos      = [];
+
+// ===================================================
+// ÁREAS ESTRATÉGICAS (usadas en tabla y exports)
+// ===================================================
+const AREAS = [
+  { id:'comercial',  label:'COMERCIAL',  icon:'🛒', bg:'#E8F8EE', color:'#1a7a44' },
+  { id:'operativo',  label:'OPERATIVO',  icon:'⚙️', bg:'#F3EEFF', color:'#6d28d9' },
+  { id:'personal',   label:'PERSONAL',   icon:'👥', bg:'#EEF4FF', color:'#1d4ed8' },
+  { id:'marketing',  label:'MARKETING',  icon:'📣', bg:'#FFF3DC', color:'#b45309' },
+  { id:'legal',      label:'LEGAL',      icon:'⚖️', bg:'#FFEEEE', color:'#b91c1c' },
+  { id:'financiero', label:'FINANCIERO', icon:'💰', bg:'#E8F8EE', color:'#065f46' },
+];
+let objetivosData = {};
+AREAS.forEach(a => { objetivosData[a.id] = ''; });
+
+// ===================================================
+// DATOS DE EJEMPLOS — CHOCOAMARANTO S.A.S.
+// ===================================================
+const ejemplos = {
+  mod1: {
+    title: 'Identidad Corporativa',
+    items: [
+      { key:'Nombre Comercial', val:'ChocoAmaranto' },
+      { key:'Razón Social',     val:'ChocoAmaranto S.A.S. (Sociedad por Acciones Simplificada)' },
+      { key:'Sector',           val:'Industrial' },
+      { key:'Productos',        val:'Dulces y pasteles / Snacks saludables' },
+      { key:'Provincia',        val:'Guayas' },
+      { key:'Cantón',           val:'Playas — General Villamil' },
+      { key:'Dirección',        val:'Sixto Chang y Aurelio Yépez' },
+      { key:'Teléfono',         val:'0998030840' },
+      { key:'Email',            val:'miltonyagual75@gmail.com' },
+      { key:'Misión',           val:'Producir y comercializar barras de chocolate artesanal con superalimentos andinos, promoviendo la nutrición saludable y el desarrollo de comunidades agrícolas locales.' },
+      { key:'Visión',           val:'Ser la marca referente de snacks saludables andinos en Ecuador para 2028, con presencia en al menos 3 países de Latinoamérica.' },
+      { key:'Valores',          val:'Honestidad · Innovación · Responsabilidad social · Calidad · Sostenibilidad ambiental' },
+    ]
+  },
+  mod1obj: {
+    title: 'Objetivos Estratégicos — ChocoAmaranto',
+    items: [
+      { key:'COMERCIAL',   val:'Crear un modelo de ventas efectivo y dinámico que llegue a 50 puntos de distribución en el primer año.' },
+      { key:'OPERATIVO',   val:'Brindar las mayores comodidades a los clientes garantizando entregas en 24h y calidad constante en cada lote.' },
+      { key:'PERSONAL',    val:'Capacitar al 100% del personal en atención al cliente y BPM antes del lanzamiento.' },
+      { key:'MARKETING',   val:'Introducir la marca a través de la experiencia personal de los clientes, alcanzando 5,000 degustaciones en el año 1.' },
+      { key:'LEGAL',       val:'Obtener los permisos para tramitar una acreditación ISO 9001 para vender la franquicia del servicio en el año 3.' },
+      { key:'FINANCIERO',  val:'Recuperar en un corto tiempo (2 años y 4 meses) el valor de la inversión inicial de $31,500 USD.' },
+    ]
+  },
+  mod2: {
+    title: 'Oportunidad y Producto',
+    items: [
+      { key:'La Oportunidad',       val:'El mercado de snacks saludables en Ecuador y la región ha crecido un 15% anual. Existe una demanda insatisfecha de productos que combinen superalimentos andinos con valor agregado.' },
+      { key:'El Producto',          val:'Barra de chocolate oscuro (60% cacao orgánico) endulzada con estevia, con toppings de amaranto y quinua pop.' },
+      { key:'Presentación',         val:'50g por barra' },
+      { key:'Categoría',            val:'Snack saludable / superalimento andino' },
+      { key:'Ing. Principal',       val:'60% cacao orgánico de la Amazonía' },
+      { key:'Ing. Secundarios',     val:'Amaranto pop, quinua pop, estevia natural' },
+      { key:'Empaque',              val:'Película de celulosa 100% compostable' },
+      { key:'Vida útil',            val:'12 meses en condiciones óptimas' },
+      { key:'Propuesta de Valor',   val:'Único snack andino sin sellos de advertencia nutricional ("semáforo limpio") con empaque compostable.' },
+      { key:'Registro',             val:'En trámite ARCSA' },
+      { key:'Norma',                val:'NTE INEN 2217 · En proceso ISO 22000' },
+      { key:'Cap. Producción',      val:'8,000 barras/mes (40% capacidad instalada en Año 1)' },
+      { key:'Monto Solicitado',     val:'$25,000 USD (Crédito PYME BanEcuador)' },
+      { key:'Destino Fondos',       val:'70% adquisición de maquinaria (templado y empaque) · 30% capital de trabajo (materia prima 3 meses)' },
+    ]
+  },
+  mod3foda: {
+    title: 'Análisis FODA — ChocoAmaranto',
+    items: [
+      { key:'💪 FORTALEZAS',   val:'Conocimiento de negocios · Experiencia en formulación de proyectos de inversión · Dominio de procesos de producción artesanal.' },
+      { key:'🚀 OPORTUNIDADES', val:'Créditos de BanEcuador (PYME) · Créditos en bancos privados · Crecimiento del 15% anual en el mercado de snacks saludables · Tendencia hacia el consumo orgánico.' },
+      { key:'⚠️ DEBILIDADES',  val:'Bajo presupuesto inicial (solo 21% aporte propio) · Marca nueva sin reconocimiento · Dependencia de un único proveedor de cacao.' },
+      { key:'🌩️ AMENAZAS',    val:'El aumento de la crisis económica en Ecuador · Competencia de marcas internacionales con mayor presupuesto · Volatilidad del precio del cacao por factores climáticos.' },
+    ]
+  },
+  mod3: {
+    title: 'Análisis de Mercado',
+    items: [
+      { key:'Mercado Objetivo (SOM)', val:'Hombres y mujeres de 25 a 45 años en Guayaquil y Quito, nivel socioeconómico medio-alto, que consumen snacks saludables en gimnasios, oficinas y tiendas orgánicas.' },
+      { key:'Encuesta',              val:'Muestra de 384 personas. 78% consume barras energéticas ≥ 2 veces/semana. 65% dispuesto a pagar precio premium.' },
+      { key:'Competidor A',          val:'Granola tradicional — Precio $0.60, alto en azúcares, sin diferenciación.' },
+      { key:'ChocoAmaranto',         val:'Precio $1.80 PVP. Ventajas: libre de sellos de advertencia y empaque 100% compostable.' },
+      { key:'Canales',               val:'Canal moderno (supermercados especializados, tiendas de conveniencia, cafeterías) + Canal directo (e-commerce con suscripción mensual).' },
+    ]
+  },
+  mod4: {
+    title: 'Plan Técnico — Flujograma',
+    items: [
+      { key:'Ubicación',  val:'Planta de 120 m² en zona industrial periférica (vía a Daule, Guayas)' },
+      { key:'Paso 1',     val:'Recepción del cacao y granos andinos → control de calidad' },
+      { key:'Paso 2',     val:'Derretido y templado del chocolate en máquina industrial' },
+      { key:'Paso 3',     val:'Dosificación en moldes e inyección de amaranto/quinua' },
+      { key:'Paso 4',     val:'Enfriamiento en túnel térmico' },
+      { key:'Paso 5',     val:'Empaque automatizado en película de celulosa y encajonado' },
+      { key:'Paso 6',     val:'Publicidad y distribución → Venta del producto' },
+      { key:'Capacidad',  val:'20,000 barras/mes (100%). Año 1: 40% = 8,000 barras/mes.' },
+    ]
+  },
+  mod5gf: {
+    title: 'Gastos Fijos Mensuales — ChocoAmaranto',
+    items: [
+      { key:'Arriendo local', val:'$350.00' },
+      { key:'Servicio eléctrico', val:'$120.00' },
+      { key:'Agua potable', val:'$40.00' },
+      { key:'Teléfono / Internet', val:'$45.00' },
+      { key:'Sueldo operario 1', val:'$450.00' },
+      { key:'Sueldo operario 2', val:'$450.00' },
+      { key:'Transporte / distribución', val:'$180.00' },
+      { key:'Publicidad y marketing', val:'$150.00' },
+      { key:'Imprevistos (5%)', val:'$89.25' },
+      { key:'TOTAL', val:'$1,874.25 / mes' },
+    ]
+  },
+  mod5mp: {
+    title: 'Materia Prima — ChocoAmaranto',
+    items: [
+      { key:'Insumo 1', val:'Cacao orgánico — 1kg — $4.50 ÷ 50 barras = $0.09/unidad' },
+      { key:'Insumo 2', val:'Azúcar de caña — 500g — $0.80 ÷ 50 = $0.016/unidad' },
+      { key:'Insumo 3', val:'Amaranto pop — 200g — $1.20 ÷ 50 = $0.024/unidad' },
+      { key:'Insumo 4', val:'Quinua pop — 200g — $1.00 ÷ 50 = $0.020/unidad' },
+      { key:'Insumo 5', val:'Empaque celulosa — 1 rollo 50u — $1.50 ÷ 50 = $0.030/unidad' },
+      { key:'TOTAL Costo Unitario', val:'$0.09 + $0.016 + $0.024 + $0.020 + $0.030 = $0.18 (solo MP directa)' },
+      { key:'Nota', val:'El costo completo incluye mano de obra + indirectos. ChocoAmaranto usa $0.65 total.' },
+    ]
+  },
+  mod5: {
+    title: 'Estructura Financiera',
+    items: [
+      { key:'Aporte Socios',          val:'$6,500 USD (21% de la inversión)' },
+      { key:'Crédito Bancario',       val:'$25,000 USD (79% de la inversión)' },
+      { key:'Inversión Total',        val:'$31,500 USD' },
+      { key:'Costo Unitario',         val:'$0.65 USD/barra (materia prima + empaque)' },
+      { key:'Precio de Venta',        val:'$1.20 USD (PVP al público: $1.80)' },
+      { key:'Margen de Contribución', val:'$1.20 − $0.65 = $0.55 USD por unidad' },
+      { key:'Gastos Fijos Mensuales', val:'$2,200 USD (arriendo + servicios + 2 sueldos)' },
+      { key:'Punto de Equilibrio',    val:'$2,200 ÷ $0.55 = 4,000 unidades/mes' },
+      { key:'VAN',                    val:'$14,500 USD (proyecto rentable)' },
+      { key:'TIR',                    val:'24.5% (supera la tasa bancaria del 11.5%)' },
+      { key:'PRI',                    val:'2 años y 4 meses' },
+    ]
+  },
+  mod6: {
+    title: 'Gestión de Riesgos',
+    items: [
+      { key:'Riesgo 1',     val:'Incremento del precio del cacao por factores climáticos. Nivel: Alto.' },
+      { key:'Mitigación 1', val:'Contratos de precio fijo a un año firmados con asociaciones de productores de la Amazonía.' },
+      { key:'Riesgo 2',     val:'Retraso en cadena de pagos de supermercados (60-90 días). Nivel: Medio.' },
+      { key:'Mitigación 2', val:'Capital de trabajo con colchón de 3 meses. Uso de Factoring si es necesario.' },
+      { key:'Garantía 1',   val:'Garantía prendaria comercial sobre maquinaria ($17,500 USD).' },
+      { key:'Garantía 2',   val:'Firma solidaria de los dos socios con patrimonio personal declarado.' },
+    ]
+  }
+};
+
+// ===================================================
+// NAVEGACIÓN ENTRE PASOS
+// ===================================================
+function goToStep(n) {
+  const cur = document.getElementById('mod-' + currentStep);
+  if (cur) cur.classList.remove('visible');
+  currentStep = n;
+  const next = document.getElementById('mod-' + currentStep);
+  if (next) next.classList.add('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateNav();
+  if (n === 7) buildSummary();
+}
+
+function nextStep() {
+  if (!validateStep(currentStep)) return;
+  if (currentStep < TOTAL_STEPS) goToStep(currentStep + 1);
+  if (currentStep === TOTAL_STEPS) launchConfetti();
+}
+function prevStep() {
+  if (currentStep > 1) goToStep(currentStep - 1);
+}
+
+function updateNav() {
+  const prevBtn = document.getElementById('btn-prev');
+  const nextBtn = document.getElementById('btn-next');
+  const ind     = document.getElementById('step-indicator');
+  if (ind) ind.textContent = 'Paso ' + currentStep + ' de ' + TOTAL_STEPS;
+
+  if (prevBtn) {
+    prevBtn.style.opacity       = currentStep === 1 ? '.35' : '1';
+    prevBtn.style.pointerEvents = currentStep === 1 ? 'none' : 'auto';
+  }
+  if (nextBtn) {
+    nextBtn.style.opacity       = currentStep === TOTAL_STEPS ? '.35' : '1';
+    nextBtn.style.pointerEvents = currentStep === TOTAL_STEPS ? 'none' : 'auto';
+    nextBtn.innerHTML = currentStep === TOTAL_STEPS
+      ? '<i class="bi bi-check2-all"></i> Completado'
+      : 'Siguiente <i class="bi bi-arrow-right"></i>';
+  }
+
+  document.querySelectorAll('.step-btn').forEach(function(btn) {
+    var s = parseInt(btn.dataset.step);
+    btn.classList.remove('active', 'done');
+    if (s === currentStep) btn.classList.add('active');
+    else if (s < currentStep) btn.classList.add('done');
+  });
+  var activeBtn = document.querySelector('.step-btn.active');
+  if (activeBtn) activeBtn.scrollIntoView({ inline: 'center', behavior: 'smooth' });
+}
+
+// ===================================================
+// BARRA DE PROGRESO
+// ===================================================
+function updateProgress() {
+  var keys = [
+    'm1-nombre','m1-razon','m1-sector',
+    'm2-oportunidad','m2-producto',
+    'm3-som',
+    'm4-ubicacion',
+    'm5-costo','m5-precio','m5-gastos'
+  ];
+  var filled = 0;
+  keys.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && el.value.trim() !== '') filled++;
+  });
+  if (flujoSteps.length > 0) filled++;
+  if (riesgos.length > 0) filled++;
+  var pct = Math.round((filled / (keys.length + 2)) * 100);
+  var bar = document.getElementById('progress-bar');
+  var lbl = document.getElementById('pct-label');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) lbl.textContent = pct + '%';
+}
+
+// ===================================================
+// MODALES DE EJEMPLO
+// ===================================================
+function openModal(modKey) {
+  var data = ejemplos[modKey];
+  if (!data) return;
+  var html = '<div class="modal-tag">Ejemplo Real · ChocoAmaranto S.A.S.</div>'
+           + '<div class="modal-title">' + data.title + '</div>'
+           + '<hr style="border-color:var(--border);margin:.75rem 0">';
+  data.items.forEach(function(item) {
+    html += '<div class="ejemplo-item">'
+          + '<div class="dot"></div>'
+          + '<div><span class="ejemplo-key">' + item.key + ':</span> ' + item.val + '</div>'
+          + '</div>';
+  });
+  var mc = document.getElementById('modal-content');
+  var mo = document.getElementById('modal-overlay');
+  if (mc) mc.innerHTML = html;
+  if (mo) mo.classList.add('show');
+}
+function closeModal(e) {
+  var mo = document.getElementById('modal-overlay');
+  if (!mo) return;
+  if (!e || e.target === mo || e.type !== 'click' || e.currentTarget === mo) {
+    mo.classList.remove('show');
+  }
+}
+
+// ===================================================
+// LOGO UPLOAD
+// ===================================================
+function handleLogo(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('El archivo no debe superar 2MB'); return; }
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var logo = document.getElementById('logo-preview');
+    var ph   = document.getElementById('logo-placeholder');
+    if (logo) { logo.src = e.target.result; logo.style.display = 'block'; }
+    if (ph)   ph.style.display = 'none';
+    saveAndUpdate();
+    showToast('Logo cargado correctamente ✓');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ===================================================
+// FLUJOGRAMA
+// ===================================================
+// ===================================================
+// MÓDULO 4 — ESTADO DE TABLAS DINÁMICAS
+// ===================================================
+var m4Productos = [];
+var m4Recursos  = [];
+var m4Activos   = [];
+var m4Procesos  = {
+  operativo:  ['Compra de materia prima o mercadería', 'Elaborar el producto', 'Realizar la promoción', 'Venta'],
+  admin:      ['Seleccionar al personal', 'Contratar personal', 'Realizar la inducción', 'Realizar el control'],
+  comercial:  ['Compra', 'Promoción', 'Ventas']
+};
+
+// ── PRODUCTOS ──────────────────────────────────────
+function addProducto() {
+  m4Productos.push({ nombre:'', unidad:'', cantidad:'' });
+  renderProductos();
+  saveAndUpdate();
+}
+function removeProducto(i) {
+  m4Productos.splice(i,1);
+  renderProductos();
+  saveAndUpdate();
+}
+function renderProductos() {
+  var tb = document.getElementById('tbody-productos');
+  if (!tb) return;
+  if (m4Productos.length === 0) {
+    tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);font-size:.78rem;padding:.6rem">Sin productos. Haz clic en "Agregar producto".</td></tr>';
+    return;
+  }
+  var html = '';
+  m4Productos.forEach(function(p, i) {
+    html += '<tr>'
+      + '<td class="tec-num-cell">' + (i+1) + '</td>'
+      + '<td><input class="tec-input" value="' + (p.nombre||'').replace(/"/g,'&quot;') + '" placeholder="Ej: Pastel de chocolate" oninput="m4Productos['+i+'].nombre=this.value;saveAndUpdate()"></td>'
+      + '<td><input class="tec-input" value="' + (p.unidad||'').replace(/"/g,'&quot;') + '" placeholder="Unidades" style="max-width:90px" oninput="m4Productos['+i+'].unidad=this.value;saveAndUpdate()"></td>'
+      + '<td><input class="tec-input" type="number" value="' + (p.cantidad||'') + '" placeholder="60" style="max-width:70px" oninput="m4Productos['+i+'].cantidad=this.value;saveAndUpdate()"></td>'
+      + '<td><button class="tec-del-btn" onclick="removeProducto('+i+')"><i class="bi bi-x-circle"></i></button></td>'
+      + '</tr>';
+  });
+  tb.innerHTML = html;
+}
+
+// ── RECURSOS MATERIALES ────────────────────────────
+function addRecurso() {
+  m4Recursos.push({ nombre:'', detalle:'', cantidad:'', unidad:'' });
+  renderRecursos();
+  saveAndUpdate();
+}
+function removeRecurso(i) {
+  m4Recursos.splice(i,1);
+  renderRecursos();
+  saveAndUpdate();
+}
+function renderRecursos() {
+  var tb = document.getElementById('tbody-recursos');
+  if (!tb) return;
+  if (m4Recursos.length === 0) {
+    tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);font-size:.78rem;padding:.6rem">Sin recursos. Haz clic en "Agregar recurso".</td></tr>';
+    return;
+  }
+  var html = '';
+  m4Recursos.forEach(function(r, i) {
+    html += '<tr>'
+      + '<td class="tec-num-cell">' + (i+1) + '</td>'
+      + '<td><input class="tec-input" value="' + (r.nombre||'').replace(/"/g,'&quot;') + '" placeholder="Harina de pastelería" oninput="m4Recursos['+i+'].nombre=this.value;saveAndUpdate()"></td>'
+      + '<td><input class="tec-input" value="' + (r.detalle||'').replace(/"/g,'&quot;') + '" placeholder="Marca / tipo" oninput="m4Recursos['+i+'].detalle=this.value;saveAndUpdate()"></td>'
+      + '<td><input class="tec-input" type="number" value="' + (r.cantidad||'') + '" placeholder="1" style="max-width:60px" oninput="m4Recursos['+i+'].cantidad=this.value;saveAndUpdate()"></td>'
+      + '<td><input class="tec-input" value="' + (r.unidad||'').replace(/"/g,'&quot;') + '" placeholder="kg" style="max-width:70px" oninput="m4Recursos['+i+'].unidad=this.value;saveAndUpdate()"></td>'
+      + '<td><button class="tec-del-btn" onclick="removeRecurso('+i+')"><i class="bi bi-x-circle"></i></button></td>'
+      + '</tr>';
+  });
+  tb.innerHTML = html;
+}
+
+// ── ACTIVOS FIJOS ──────────────────────────────────
+function addActivo() {
+  m4Activos.push({ nombre:'', area:'', caract:'', cantidad:'' });
+  renderActivos();
+  saveAndUpdate();
+}
+function removeActivo(i) {
+  m4Activos.splice(i,1);
+  renderActivos();
+  saveAndUpdate();
+}
+function renderActivos() {
+  var tb = document.getElementById('tbody-activos');
+  if (!tb) return;
+  if (m4Activos.length === 0) {
+    tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);font-size:.78rem;padding:.6rem">Sin activos. Haz clic en "Agregar activo".</td></tr>';
+    return;
+  }
+  var html = '';
+  m4Activos.forEach(function(a, i) {
+    html += '<tr>'
+      + '<td class="tec-num-cell">' + (i+1) + '</td>'
+      + '<td><input class="tec-input" value="' + (a.nombre||'').replace(/"/g,'&quot;') + '" placeholder="Local comercial" oninput="m4Activos['+i+'].nombre=this.value;saveAndUpdate()"></td>'
+      + '<td><input class="tec-input" value="' + (a.area||'').replace(/"/g,'&quot;') + '" placeholder="12 m²" style="max-width:70px" oninput="m4Activos['+i+'].area=this.value;saveAndUpdate()"></td>'
+      + '<td><input class="tec-input" value="' + (a.caract||'').replace(/"/g,'&quot;') + '" placeholder="Con todos los servicios básicos" oninput="m4Activos['+i+'].caract=this.value;saveAndUpdate()"></td>'
+      + '<td><input class="tec-input" type="number" value="' + (a.cantidad||'') + '" placeholder="1" style="max-width:50px" oninput="m4Activos['+i+'].cantidad=this.value;saveAndUpdate()"></td>'
+      + '<td><button class="tec-del-btn" onclick="removeActivo('+i+')"><i class="bi bi-x-circle"></i></button></td>'
+      + '</tr>';
+  });
+  tb.innerHTML = html;
+}
+
+// ── PROCESOS ────────────────────────────────────────
+var PROCESO_CONFIG = [
+  { key:'operativo', cls:'pc-operativo', icon:'⚙️', label:'Procesos Operativos', tipo:'Procesos Clave' },
+  { key:'admin',     cls:'pc-admin',     icon:'📋', label:'Procesos Administrativos', tipo:'Procesos Internos' },
+  { key:'comercial', cls:'pc-comercial', icon:'🛒', label:'Procesos Comerciales', tipo:'Procesos Internos' }
+];
+
+function addProcesoItem(key) {
+  m4Procesos[key].push('');
+  renderProcesos();
+  saveAndUpdate();
+}
+function removeProcesoItem(key, idx) {
+  m4Procesos[key].splice(idx,1);
+  renderProcesos();
+  saveAndUpdate();
+}
+function renderProcesos() {
+  var grid = document.getElementById('procesos-grid');
+  if (!grid) return;
+  var html = '';
+  PROCESO_CONFIG.forEach(function(pc) {
+    var items = m4Procesos[pc.key] || [];
+    var itemsHtml = '';
+    items.forEach(function(item, idx) {
+      itemsHtml += '<div class="proceso-item">'
+        + '<div class="pi-dot"></div>'
+        + '<input value="' + item.replace(/"/g,'&quot;') + '" placeholder="Escribe la actividad..." '
+        + 'oninput="m4Procesos[\'' + pc.key + '\'][' + idx + ']=this.value;saveAndUpdate()">'
+        + '<button class="tec-del-btn" style="flex-shrink:0" onclick="removeProcesoItem(\'' + pc.key + '\',' + idx + ')">'
+        + '<i class="bi bi-x"></i></button>'
+        + '</div>';
+    });
+    html += '<div class="proceso-card ' + pc.cls + '">'
+      + '<div class="proceso-card-header">' + pc.icon + ' ' + pc.label
+      + ' <span style="margin-left:auto;font-size:.65rem;opacity:.75;font-weight:500;text-transform:none">' + pc.tipo + '</span>'
+      + '</div>'
+      + '<div class="proceso-card-body">'
+      + itemsHtml
+      + '<button class="tec-add-btn" style="margin-top:.4rem;margin-bottom:0" onclick="addProcesoItem(\'' + pc.key + '\')">'
+      + '<i class="bi bi-plus-circle"></i> Agregar actividad</button>'
+      + '</div>'
+      + '</div>';
+  });
+  grid.innerHTML = html;
+}
+
+// ── PLANO UPLOAD ────────────────────────────────────
+function handlePlano(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 3 * 1024 * 1024) { showToast('El plano no debe superar 3MB'); return; }
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var img = document.getElementById('plano-preview');
+    var ph  = document.getElementById('plano-placeholder');
+    if (img) { img.src = e.target.result; img.style.display = 'block'; }
+    if (ph)  ph.style.display = 'none';
+    saveAndUpdate();
+    showToast('Plano cargado correctamente ✓');
+  };
+  reader.readAsDataURL(file);
+}
+
+
+// ===================================================
+// FLUJOGRAMA — GENERACIÓN DE PREGUNTA DE CALIDAD
+// ===================================================
+function generarPreguntaCalidad(paso) {
+  var p = paso.toLowerCase().trim();
+  // Reglas léxicas para generar la pregunta automáticamente
+  var pregunta = '';
+
+  if (/recepci[oó]n|recibir|recibo/.test(p))
+    pregunta = '¿Los materiales recibidos están en buen estado?';
+  else if (/compra|adquisi|abastec/.test(p))
+    pregunta = '¿La materia prima adquirida cumple los estándares?';
+  else if (/lavar|lavado|limpieza|limpiar/.test(p))
+    pregunta = '¿El lavado/limpieza fue realizado correctamente?';
+  else if (/derret|templa|fundir|fundido/.test(p))
+    pregunta = '¿El templado fue realizado correctamente?';
+  else if (/dosific|medir|medici/.test(p))
+    pregunta = '¿La dosificación fue correcta?';
+  else if (/mol|moldear|molde/.test(p))
+    pregunta = '¿El moldeado está bien realizado?';
+  else if (/enfr[íi]|enfriamiento|refriger/.test(p))
+    pregunta = '¿El enfriamiento fue adecuado?';
+  else if (/empaque|empacar|envase|envasar/.test(p))
+    pregunta = '¿El empaque está bien realizado?';
+  else if (/publicidad|marketing|promoc/.test(p))
+    pregunta = '¿La publicidad es la adecuada?';
+  else if (/venta|distribuc|entreg/.test(p))
+    pregunta = '¿La distribución fue realizada correctamente?';
+  else if (/control|verificar|inspecci/.test(p))
+    pregunta = '¿El control de calidad fue aprobado?';
+  else if (/mezclar|mezcla/.test(p))
+    pregunta = '¿La mezcla es homogénea y correcta?';
+  else if (/cortar|corte/.test(p))
+    pregunta = '¿El corte fue realizado correctamente?';
+  else if (/secar|secado/.test(p))
+    pregunta = '¿El secado fue completado correctamente?';
+  else if (/cocinar|cocci[oó]n|hornear/.test(p))
+    pregunta = '¿La cocción fue realizada correctamente?';
+  else if (/etiquetar|etiqueta/.test(p))
+    pregunta = '¿El etiquetado cumple con la normativa?';
+  else if (/almacenar|almacen/.test(p))
+    pregunta = '¿El almacenamiento fue correcto?';
+  else {
+    // Pregunta genérica inteligente: toma el verbo/sujeto del paso
+    var palabras = paso.trim().split(/\s+/);
+    var sujeto   = palabras.slice(0, Math.min(4, palabras.length)).join(' ');
+    pregunta = '¿La actividad "' + sujeto + '" fue bien ejecutada?';
+  }
+  return pregunta;
+}
+
+// ===================================================
+// FLUJOGRAMA — RENDER SVG
+// ===================================================
+function addFlujo() {
+  var inp = document.getElementById('flujo-input');
+  var val = inp ? inp.value.trim() : '';
+  if (!val) { showToast('Escribe el nombre del paso primero'); return; }
+  flujoSteps.push(val);
+  inp.value = '';
+  renderFlujo();
+  saveAndUpdate();
+}
+function removeFlujo(idx) {
+  flujoSteps.splice(idx, 1);
+  renderFlujo();
+  saveAndUpdate();
+}
+
+function wrapText(text, maxChars) {
+  // Split text into lines of ~maxChars
+  var words = text.split(' ');
+  var lines = [];
+  var cur   = '';
+  words.forEach(function(w) {
+    if ((cur + ' ' + w).trim().length > maxChars && cur !== '') {
+      lines.push(cur.trim());
+      cur = w;
+    } else {
+      cur = (cur + ' ' + w).trim();
+    }
+  });
+  if (cur) lines.push(cur.trim());
+  return lines;
+}
+
+function svgText(x, y, lines, fontSize, fill, bold) {
+  var dy = fontSize * 1.25;
+  var totalH = lines.length * dy;
+  var startY = y - (totalH / 2) + dy * 0.6;
+  var out = '';
+  lines.forEach(function(line, i) {
+    out += '<text x="' + x + '" y="' + (startY + i * dy) + '" '
+         + 'text-anchor="middle" font-size="' + fontSize + '" fill="' + fill + '" '
+         + (bold ? 'font-weight="700" ' : '')
+         + 'font-family="DM Sans,sans-serif">'
+         + line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+         + '</text>';
+  });
+  return out;
+}
+
+function renderFlujo() {
+  // Update editable list
+  var listDiv = document.getElementById('flujo-steps-list');
+  if (listDiv) {
+    if (flujoSteps.length === 0) {
+      listDiv.innerHTML = '<p style="font-size:.8rem;color:var(--muted);padding:.4rem 0">Sin pasos aún. Agrega el primero arriba.</p>';
+    } else {
+      var lhtml = '';
+      flujoSteps.forEach(function(paso, i) {
+        lhtml += '<div style="display:flex;align-items:center;gap:.5rem;padding:.35rem .5rem;'
+               + 'background:#fff;border:1.5px solid var(--border);border-radius:8px;margin-bottom:.4rem">'
+               + '<span style="background:var(--amber);color:var(--cocoa);font-weight:700;font-size:.72rem;'
+               + 'width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + (i+1) + '</span>'
+               + '<span style="flex:1;font-size:.83rem">' + paso + '</span>'
+               + '<button onclick="removeFlujo(' + i + ')" '
+               + 'style="background:none;border:none;color:var(--red);cursor:pointer;font-size:.9rem;padding:0 .2rem">'
+               + '<i class="bi bi-x-circle"></i></button>'
+               + '</div>';
+      });
+      listDiv.innerHTML = lhtml;
+    }
+  }
+
+  // Draw SVG
+  var svg = document.getElementById('flujo-svg');
+  if (!svg) return;
+
+  if (flujoSteps.length === 0) {
+    svg.setAttribute('width', '280');
+    svg.setAttribute('height', '80');
+    svg.innerHTML = '<text x="140" y="40" text-anchor="middle" font-size="13" fill="#8C7B70" font-family="DM Sans,sans-serif">Agrega pasos para ver el flujograma</text>';
+    return;
+  }
+
+  // Layout constants (matching the reference image proportions)
+  var W       = 280;   // SVG total width
+  var cx      = W / 2; // center x
+  var rW      = 200;   // rectangle width
+  var rH      = 44;    // rectangle height
+  var dHalf   = 38;    // diamond half-height
+  var dWHalf  = 56;    // diamond half-width
+  var arrowH  = 28;    // arrow connector height
+  var noArmW  = 56;    // "No" horizontal arm width
+  var padTop  = 20;    // top padding
+  var termH   = 36;    // terminal (oval) height
+
+  // ── Calculate total SVG height ──
+  // top terminal + steps*(rect + arrow + diamond + arrow) + bottom terminal
+  var n      = flujoSteps.length;
+  var totalH = padTop
+             + termH + arrowH           // START oval + arrow
+             + n * (rH + arrowH + dHalf*2 + arrowH)
+             + termH + padTop;          // END oval
+
+  svg.setAttribute('width',  W);
+  svg.setAttribute('height', totalH);
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + totalH);
+
+  var out = '';
+  var y   = padTop;
+
+  // ── Marker (arrowhead) ──
+  out += '<defs>'
+       + '<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">'
+       + '<path d="M0,0 L0,6 L8,3 z" fill="#3E1F00"/>'
+       + '</marker>'
+       + '</defs>';
+
+  // ── INICIO (green oval / terminal) ──
+  out += '<ellipse cx="' + cx + '" cy="' + (y + termH/2) + '" rx="70" ry="' + (termH/2) + '" fill="#00B050" stroke="#006400" stroke-width="1.5"/>';
+  out += svgText(cx, y + termH/2, ['Inicio de actividades'], 11, '#fff', true);
+  y += termH;
+
+  flujoSteps.forEach(function(paso, i) {
+    // Arrow down from prev to rect
+    out += '<line x1="' + cx + '" y1="' + y + '" x2="' + cx + '" y2="' + (y + arrowH) + '" stroke="#3E1F00" stroke-width="1.5" marker-end="url(#arr)"/>';
+    y += arrowH;
+
+    // ── Rectangle (activity) ──
+    var rx = cx - rW/2;
+    out += '<rect x="' + rx + '" y="' + y + '" width="' + rW + '" height="' + rH + '" rx="3" ry="3" fill="#FFD966" stroke="#D4891A" stroke-width="1.5"/>';
+    var lines = wrapText(paso, 28);
+    out += svgText(cx, y + rH/2, lines, 10.5, '#3E1F00', false);
+    y += rH;
+
+    // Arrow down from rect to diamond
+    out += '<line x1="' + cx + '" y1="' + y + '" x2="' + cx + '" y2="' + (y + arrowH - 4) + '" stroke="#3E1F00" stroke-width="1.5" marker-end="url(#arr)"/>';
+    y += arrowH;
+
+    // ── Diamond (quality control) ──
+    var dCy = y + dHalf;
+    var dPts = (cx) + ',' + y
+             + ' ' + (cx + dWHalf) + ',' + dCy
+             + ' ' + cx            + ',' + (y + dHalf*2)
+             + ' ' + (cx - dWHalf) + ',' + dCy;
+    out += '<polygon points="' + dPts + '" fill="#002060" stroke="#001040" stroke-width="1.5"/>';
+    var pregunta    = generarPreguntaCalidad(paso);
+    var pregLines   = wrapText(pregunta, 22);
+    out += svgText(cx, dCy, pregLines, 9, '#fff', false);
+
+    // "Sí" label down
+    var siY = y + dHalf*2;
+    out += '<text x="' + (cx + 6) + '" y="' + (siY + 14) + '" font-size="9.5" fill="#3E1F00" font-family="DM Sans,sans-serif">Sí</text>';
+
+    // "No" label + arm (right side, loops back into arrow above)
+    var noArmX = cx + dWHalf;
+    var noArmY = dCy;
+    var noLabelX = noArmX + 5;
+    out += '<text x="' + noLabelX + '" y="' + (noArmY - 4) + '" font-size="9.5" fill="#3E1F00" font-family="DM Sans,sans-serif">No</text>';
+    // Right arm → loops back up to top of rect
+    var rectTopY = y - arrowH - rH;
+    var loopX    = cx + dWHalf + noArmW;
+    // Cap loopX to SVG width
+    if (loopX > W - 8) loopX = W - 8;
+    out += '<polyline points="'
+         + noArmX + ',' + noArmY + ' '
+         + loopX  + ',' + noArmY + ' '
+         + loopX  + ',' + (rectTopY) + ' '
+         + (cx + rW/2) + ',' + (rectTopY)
+         + '" fill="none" stroke="#3E1F00" stroke-width="1.5" marker-end="url(#arr)"/>';
+
+    y += dHalf * 2;
+  });
+
+  // Final arrow down to terminal
+  out += '<line x1="' + cx + '" y1="' + y + '" x2="' + cx + '" y2="' + (y + arrowH) + '" stroke="#3E1F00" stroke-width="1.5" marker-end="url(#arr)"/>';
+  y += arrowH;
+
+  // ── FIN (green oval / terminal) ──
+  out += '<ellipse cx="' + cx + '" cy="' + (y + termH/2) + '" rx="55" ry="' + (termH/2) + '" fill="#00B050" stroke="#006400" stroke-width="1.5"/>';
+  out += svgText(cx, y + termH/2, ['Venta del Producto'], 11, '#fff', true);
+
+  svg.innerHTML = out;
+}
+
+// ===================================================
+// COMPETIDORES
+// ===================================================
+function addCompetidor() {
+  competidores.push({ nombre:'', precio:'', ventaja:'' });
+  renderCompetidores();
+}
+function removeCompetidor(idx) {
+  competidores.splice(idx, 1);
+  renderCompetidores();
+  saveAndUpdate();
+}
+function updateCompetidor(idx, field, val) {
+  competidores[idx][field] = val;
+  saveAndUpdate();
+}
+function renderCompetidores() {
+  var container = document.getElementById('competidores-list');
+  if (!container) return;
+  if (competidores.length === 0) {
+    container.innerHTML = '<p style="font-size:.8rem;color:var(--muted)">Sin competidores registrados aún.</p>';
+    return;
+  }
+  var html = '';
+  competidores.forEach(function(c, i) {
+    html += '<div style="border:1.5px solid var(--border);border-radius:10px;padding:.8rem;margin-bottom:.6rem;background:var(--cream)">'
+          + '<div class="d-flex justify-content-between align-items-center mb-2">'
+          + '<span style="font-size:.78rem;font-weight:700;color:var(--cocoa-m)">Competidor ' + (i+1) + '</span>'
+          + '<button onclick="removeCompetidor(' + i + ')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:.95rem"><i class="bi bi-trash3"></i></button>'
+          + '</div>'
+          + '<div class="row g-2">'
+          + '<div class="col-6"><input type="text" class="form-control" placeholder="Nombre" value="' + (c.nombre||'') + '" oninput="updateCompetidor(' + i + ',\'nombre\',this.value)" style="font-size:.82rem"></div>'
+          + '<div class="col-6"><input type="text" class="form-control" placeholder="Precio ($)" value="' + (c.precio||'') + '" oninput="updateCompetidor(' + i + ',\'precio\',this.value)" style="font-size:.82rem"></div>'
+          + '<div class="col-12"><input type="text" class="form-control" placeholder="Ventaja / Desventaja" value="' + (c.ventaja||'') + '" oninput="updateCompetidor(' + i + ',\'ventaja\',this.value)" style="font-size:.82rem"></div>'
+          + '</div></div>';
+  });
+  container.innerHTML = html;
+}
+
+// ===================================================
+// FODA — CHIPS VISUALES
+// ===================================================
+var FODA_CHIP_COLORS = { f:'chip-f', o:'chip-o', d:'chip-d', a:'chip-a' };
+var FODA_ICONS       = { f:'💪', o:'🚀', d:'⚠️', a:'🌩️' };
+
+function renderFodaChips(quad, val) {
+  var container = document.getElementById('chips-' + quad);
+  if (!container) return;
+  var items = val.split('\n')
+    .map(function(v) { return v.replace(/^[•\-*]\s*/, '').trim(); })
+    .filter(function(v) { return v.length > 1; });
+  if (items.length === 0) { container.innerHTML = ''; return; }
+  container.innerHTML = items.map(function(item) {
+    return '<span class="foda-chip ' + FODA_CHIP_COLORS[quad] + '">' + FODA_ICONS[quad] + ' ' + item + '</span>';
+  }).join('');
+}
+
+// ===================================================
+// VALORES CORPORATIVOS — CHIPS
+// ===================================================
+function renderValores() {
+  var el    = document.getElementById('m1-valores');
+  var chips = document.getElementById('valores-chips');
+  if (!chips) return;
+  var raw  = el ? el.value : '';
+  var vals = raw.split(',').map(function(v) { return v.trim(); }).filter(function(v) { return v.length > 0; });
+  if (vals.length === 0) { chips.innerHTML = ''; return; }
+  chips.innerHTML = vals.map(function(v) {
+    return '<span class="valor-chip"><i class="bi bi-check2" style="font-size:.7rem"></i>' + v + '</span>';
+  }).join('');
+}
+
+// ===================================================
+// OBJETIVOS ESTRATÉGICOS — TABLA EDITABLE
+// ===================================================
+function renderObjetivos() {
+  var container = document.getElementById('objetivos-table');
+  if (!container) return;
+  var rows = '';
+  AREAS.forEach(function(a) {
+    var val = (objetivosData[a.id] || '').replace(/"/g, '&quot;');
+    rows += '<tr>'
+          + '<td><span class="obj-area-badge" style="background:' + a.bg + ';color:' + a.color + '">' + a.icon + ' ' + a.label + '</span></td>'
+          + '<td><input type="text" class="obj-input" id="obj-' + a.id + '" value="' + val + '" placeholder="Escribe el objetivo del área ' + a.label.toLowerCase() + '..." oninput="objetivosData[\'' + a.id + '\']=this.value;saveAndUpdate()"></td>'
+          + '</tr>';
+  });
+  container.innerHTML = '<table class="obj-table">'
+    + '<thead><tr>'
+    + '<th><i class="bi bi-grid-3x3-gap-fill me-1"></i>Área Clave</th>'
+    + '<th><i class="bi bi-bullseye me-1"></i>Objetivo Estratégico</th>'
+    + '</tr></thead>'
+    + '<tbody>' + rows + '</tbody></table>';
+}
+
+// ===================================================
+// RIESGOS
+// ===================================================
+function addRiesgo() {
+  riesgos.push({ riesgo:'', nivel:'Medio', mitigacion:'' });
+  renderRiesgos();
+}
+function removeRiesgo(idx) {
+  riesgos.splice(idx, 1);
+  renderRiesgos();
+  saveAndUpdate();
+}
+function updateRiesgo(idx, field, val) {
+  riesgos[idx][field] = val;
+  renderRiesgos();
+  saveAndUpdate();
+}
+function renderRiesgos() {
+  var container = document.getElementById('riesgos-list');
+  if (!container) return;
+  if (riesgos.length === 0) {
+    container.innerHTML = '<p style="font-size:.8rem;color:var(--muted)">Sin riesgos registrados. Agrega al menos uno.</p>';
+    return;
+  }
+  var html = '';
+  riesgos.forEach(function(r, i) {
+    var cls = r.nivel === 'Alto' ? 'nivel-alto' : r.nivel === 'Bajo' ? 'nivel-bajo' : 'nivel-medio';
+    html += '<div class="riesgo-card">'
+          + '<div class="d-flex justify-content-between mb-2">'
+          + '<span style="font-size:.78rem;font-weight:700;color:var(--cocoa-m)">Riesgo ' + (i+1) + '</span>'
+          + '<button onclick="removeRiesgo(' + i + ')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:.9rem"><i class="bi bi-trash3"></i></button>'
+          + '</div>'
+          + '<div class="row g-2">'
+          + '<div class="col-8"><input type="text" class="form-control" placeholder="Descripción del riesgo" value="' + (r.riesgo||'').replace(/"/g,'&quot;') + '" oninput="riesgos[' + i + '].riesgo=this.value;saveAndUpdate()" style="font-size:.82rem"></div>'
+          + '<div class="col-4"><select class="form-select" style="font-size:.78rem" onchange="updateRiesgo(' + i + ',\'nivel\',this.value)">'
+          + '<option' + (r.nivel==='Alto'?' selected':'') + '>Alto</option>'
+          + '<option' + (r.nivel==='Medio'?' selected':'') + '>Medio</option>'
+          + '<option' + (r.nivel==='Bajo'?' selected':'') + '>Bajo</option>'
+          + '</select></div>'
+          + '<div class="col-12"><textarea class="form-control" rows="2" placeholder="Plan de mitigación..." style="font-size:.82rem" oninput="riesgos[' + i + '].mitigacion=this.value;saveAndUpdate()">' + (r.mitigacion||'') + '</textarea></div>'
+          + '</div>'
+          + '<div class="mt-2"><span class="riesgo-badge ' + cls + '">' + r.nivel + '</span></div>'
+          + '</div>';
+  });
+  container.innerHTML = html;
+}
+
+// ===================================================
+// MÓDULO 5 — TABLA MATERIA PRIMA (Estructura de Costos)
+// ===================================================
+var m5MpRows = [];  // [{ producto, presentacion, precio, cantidades, unitario }]
+
+function addMpRow() {
+  m5MpRows.push({ producto:'', presentacion:'', precio:'', cantidades:'', unitario:0 });
+  renderMpTable();
+  saveAndUpdate();
+}
+
+function removeMpRow(i) {
+  m5MpRows.splice(i, 1);
+  renderMpTable();
+  recalcMpTotal();
+  saveAndUpdate();
+}
+
+function updateMpRow(i, field, val) {
+  m5MpRows[i][field] = val;
+  // Recalculate unitario for this row
+  var precio = parseFloat(m5MpRows[i].precio)     || 0;
+  var cant   = parseFloat(m5MpRows[i].cantidades) || 0;
+  m5MpRows[i].unitario = (precio > 0 && cant > 0) ? precio / cant : 0;
+  // Update the unitario cell display without full re-render (for smooth UX)
+  var cell = document.getElementById('mp-unit-' + i);
+  if (cell) cell.textContent = '$' + m5MpRows[i].unitario.toFixed(4);
+  recalcMpTotal();
+  saveAndUpdate();
+}
+
+function recalcMpTotal() {
+  var total = m5MpRows.reduce(function(sum, r) { return sum + (r.unitario || 0); }, 0);
+  var totalEl = document.getElementById('mp-total');
+  if (totalEl) totalEl.textContent = '$' + total.toFixed(4);
+  // Auto-fill costo unitario field
+  var costoEl = document.getElementById('m5-costo');
+  var badge   = document.getElementById('costo-auto-badge');
+  if (costoEl && m5MpRows.length > 0) {
+    costoEl.value = total.toFixed(4);
+    if (badge) badge.textContent = '← calculado automático';
+    calcFinanciero();
+    saveAndUpdate();
+  } else if (costoEl && m5MpRows.length === 0) {
+    if (badge) badge.textContent = '';
+  }
+}
+
+function renderMpTable() {
+  var tb = document.getElementById('tbody-mp');
+  if (!tb) return;
+  if (m5MpRows.length === 0) {
+    tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);font-size:.78rem;padding:.75rem">Sin insumos. Haz clic en "Agregar insumo".</td></tr>';
+    recalcMpTotal();
+    return;
+  }
+  var html = '';
+  m5MpRows.forEach(function(r, i) {
+    var unitStr = (r.unitario > 0) ? '$' + r.unitario.toFixed(4) : '$0.0000';
+    html += '<tr>'
+      // N°
+      + '<td class="tec-num-cell">' + (i+1) + '</td>'
+      // Producto
+      + '<td><input class="tec-input" value="' + (r.producto||'').replace(/"/g,'&quot;')
+      + '" placeholder="Harina, Cacao..." oninput="updateMpRow(' + i + ',\'producto\',this.value)"></td>'
+      // Presentación
+      + '<td><input class="tec-input" value="' + (r.presentacion||'').replace(/"/g,'&quot;')
+      + '" placeholder="1kg, 200g..." style="max-width:90px" oninput="updateMpRow(' + i + ',\'presentacion\',this.value)"></td>'
+      // Precio
+      + '<td><input class="tec-input" type="number" step="0.01" value="' + (r.precio||'')
+      + '" placeholder="0.00" style="max-width:80px" oninput="updateMpRow(' + i + ',\'precio\',this.value)"></td>'
+      // Cantidades producidas
+      + '<td><input class="tec-input" type="number" value="' + (r.cantidades||'')
+      + '" placeholder="50" style="max-width:80px" oninput="updateMpRow(' + i + ',\'cantidades\',this.value)"></td>'
+      // Precio unitario (calculado, readonly)
+      + '<td id="mp-unit-' + i + '" style="text-align:center;font-weight:700;font-size:.82rem;'
+      + 'color:var(--amber-d);background:#FFF9F0;padding:.3rem .5rem">' + unitStr + '</td>'
+      // Delete
+      + '<td><button class="tec-del-btn" onclick="removeMpRow(' + i + ')">'
+      + '<i class="bi bi-x-circle"></i></button></td>'
+      + '</tr>';
+  });
+  tb.innerHTML = html;
+  recalcMpTotal();
+}
+
+
+// ===================================================
+// MÓDULO 5 — TABLA GASTOS FIJOS
+// ===================================================
+var m5GfRows = [];  // [{ rubro, precio }]
+
+function addGfRow() {
+  m5GfRows.push({ rubro:'', precio:'' });
+  renderGfTable();
+  saveAndUpdate();
+}
+function removeGfRow(i) {
+  m5GfRows.splice(i, 1);
+  renderGfTable();
+  recalcGfTotal();
+  saveAndUpdate();
+}
+function updateGfRow(i, field, val) {
+  m5GfRows[i][field] = val;
+  recalcGfTotal();
+  saveAndUpdate();
+}
+function recalcGfTotal() {
+  var total = m5GfRows.reduce(function(s, r) {
+    return s + (parseFloat(r.precio) || 0);
+  }, 0);
+  var totalEl = document.getElementById('gf-total');
+  if (totalEl) totalEl.textContent = '$' + total.toFixed(2);
+  // Auto-fill gastos fijos field
+  var gfEl  = document.getElementById('m5-gastos');
+  var badge = document.getElementById('gf-auto-badge');
+  if (gfEl && m5GfRows.length > 0) {
+    gfEl.value = total.toFixed(2);
+    if (badge) badge.textContent = '← calculado automático';
+    calcFinanciero();
+    calcIndicadores();
+    saveAndUpdate();
+  } else if (gfEl && m5GfRows.length === 0) {
+    if (badge) badge.textContent = '';
+  }
+}
+function renderGfTable() {
+  var tb = document.getElementById('tbody-gf');
+  if (!tb) return;
+  if (m5GfRows.length === 0) {
+    tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);font-size:.78rem;padding:.75rem">Sin rubros. Haz clic en "Agregar rubro".</td></tr>';
+    recalcGfTotal();
+    return;
+  }
+  var html = '';
+  m5GfRows.forEach(function(r, i) {
+    html += '<tr>'
+      + '<td class="tec-num-cell">' + (i+1) + '</td>'
+      + '<td><input class="tec-input" value="' + (r.rubro||'').replace(/"/g,'&quot;')
+      + '" placeholder="Arriendo, Sueldo, Servicios..." oninput="updateGfRow(' + i + ',\'rubro\',this.value)"></td>'
+      + '<td><input class="tec-input" type="number" step="0.01" value="' + (r.precio||'')
+      + '" placeholder="0.00" oninput="updateGfRow(' + i + ',\'precio\',this.value)"></td>'
+      + '<td><button class="tec-del-btn" onclick="removeGfRow(' + i + ')">'
+      + '<i class="bi bi-x-circle"></i></button></td>'
+      + '</tr>';
+  });
+  tb.innerHTML = html;
+  recalcGfTotal();
+}
+
+// ===================================================
+// CÁLCULO AUTOMÁTICO VAN, TIR, PRI
+// ===================================================
+// Fórmulas estándar de evaluación de proyectos:
+//   Flujo Neto Mensual  = (Precio - Costo Unitario) × Proyectados - Gastos Fijos
+//   Flujo Neto Anual    = Flujo Mensual × 12
+//   Inversión Total     = Aporte + Crédito
+//   PRI                 = Inversión / Flujo Neto Anual (años)
+//   VAN (5 años)        = Σ FNA / (1+r)^t  - Inversión   (r = tasa anual)
+//   TIR                 = tasa que hace VAN = 0 (bisección numérica)
+
+function calcIndicadores() {
+  var precio      = parseFloat(document.getElementById('m5-precio')      ? document.getElementById('m5-precio').value      : 0) || 0;
+  var costo       = parseFloat(document.getElementById('m5-costo')       ? document.getElementById('m5-costo').value        : 0) || 0;
+  var gastos      = parseFloat(document.getElementById('m5-gastos')      ? document.getElementById('m5-gastos').value       : 0) || 0;
+  var aporte      = parseFloat(document.getElementById('m5-aporte')      ? document.getElementById('m5-aporte').value       : 0) || 0;
+  var credito     = parseFloat(document.getElementById('m5-credito')     ? document.getElementById('m5-credito').value      : 0) || 0;
+  var proyectados = parseFloat(document.getElementById('m5-proyectados') ? document.getElementById('m5-proyectados').value  : 0) || 0;
+  var tasaPct     = parseFloat(document.getElementById('m5-tasa')        ? document.getElementById('m5-tasa').value         : 0) || 11.5;
+
+  var vanEl  = document.getElementById('m5-van');
+  var tirEl  = document.getElementById('m5-tir');
+  var priEl  = document.getElementById('m5-pri');
+  var resEl  = document.getElementById('ind-result');
+  var resVan = document.getElementById('res-van');
+  var resTir = document.getElementById('res-tir');
+  var resPri = document.getElementById('res-pri');
+  var resInt = document.getElementById('ind-interpretation');
+  var vanBadge = document.getElementById('van-auto-badge');
+  var tirBadge = document.getElementById('tir-auto-badge');
+  var priBadge = document.getElementById('pri-auto-badge');
+
+  if (!precio || !costo || !gastos || !proyectados) {
+    if (resEl) resEl.style.display = 'none';
+    return;
+  }
+
+  var inversion     = aporte + credito;
+  var margenUnitario = precio - costo;
+  if (margenUnitario <= 0 || inversion <= 0) { if (resEl) resEl.style.display = 'none'; return; }
+
+  // Flujo Neto Mensual = Ingresos - Costos variables - Gastos fijos
+  var flujoMensual = (margenUnitario * proyectados) - gastos;
+  var flujoAnual   = flujoMensual * 12;
+
+  if (flujoAnual <= 0) {
+    if (vanEl) { vanEl.value = 'Negativo'; }
+    if (tirEl) { tirEl.value = '—'; }
+    if (priEl) { priEl.value = 'No viable'; }
+    if (resEl) {
+      resEl.style.display = 'block';
+      if (resVan) resVan.textContent = 'Negativo';
+      if (resTir) resTir.textContent = '—';
+      if (resPri) resPri.textContent = 'No viable';
+      if (resInt) resInt.textContent = '⚠️ El flujo neto es negativo. Ajusta precio, costos o cantidad proyectada.';
+    }
+    return;
+  }
+
+  // ── PRI (Período de Recuperación de la Inversión) ──
+  var priAnios  = inversion / flujoAnual;
+  var priYears  = Math.floor(priAnios);
+  var priMonths = Math.round((priAnios - priYears) * 12);
+  var priTxt    = priYears + 'a ' + priMonths + 'm';
+
+  // ── VAN — 5 años con tasa de descuento ──
+  var tasa = tasaPct / 100;
+  var van  = -inversion;
+  for (var t = 1; t <= 5; t++) {
+    van += flujoAnual / Math.pow(1 + tasa, t);
+  }
+
+  // ── TIR — bisección numérica (rango 0%–500%) ──
+  function npv(r) {
+    var v = -inversion;
+    for (var t2 = 1; t2 <= 5; t2++) { v += flujoAnual / Math.pow(1 + r, t2); }
+    return v;
+  }
+  var lo = 0, hi = 5, tirVal = 0;
+  for (var iter = 0; iter < 60; iter++) {
+    var mid = (lo + hi) / 2;
+    if (npv(mid) > 0) lo = mid; else hi = mid;
+  }
+  tirVal = lo * 100;
+
+  // ── Update fields ──
+  if (vanEl) { vanEl.value = van.toFixed(2); vanEl.removeAttribute('readonly'); vanEl.setAttribute('readonly',''); }
+  if (tirEl) { tirEl.value = tirVal.toFixed(2); tirEl.removeAttribute('readonly'); tirEl.setAttribute('readonly',''); }
+  if (priEl) { priEl.value = priTxt; priEl.removeAttribute('readonly'); priEl.setAttribute('readonly',''); }
+
+  var badge = '← auto';
+  if (vanBadge) vanBadge.textContent = badge;
+  if (tirBadge) tirBadge.textContent = badge;
+  if (priBadge) priBadge.textContent = badge;
+
+  // ── Result card ──
+  if (resEl) {
+    resEl.style.display = 'block';
+    if (resVan) resVan.textContent = '$' + van.toFixed(0);
+    if (resTir) resTir.textContent = tirVal.toFixed(1) + '%';
+    if (resPri) resPri.textContent = priTxt;
+    var interpretation = '';
+    if (van > 0 && tirVal > tasaPct) {
+      interpretation = '✅ Proyecto VIABLE: VAN positivo y TIR (' + tirVal.toFixed(1) + '%) supera la tasa de descuento (' + tasaPct + '%).';
+    } else if (van > 0) {
+      interpretation = '⚠️ VAN positivo pero TIR no supera la tasa esperada. Revisar supuestos.';
+    } else {
+      interpretation = '❌ VAN negativo. El proyecto no recupera la inversión en 5 años con estas proyecciones.';
+    }
+    if (resInt) resInt.textContent = interpretation + ' | Flujo anual: $' + flujoAnual.toFixed(0);
+  }
+
+  saveAndUpdate();
+}
+
+
+// ===================================================
+// CÁLCULO FINANCIERO — PUNTO DE EQUILIBRIO
+// ===================================================
+function calcFinanciero() {
+  var costo   = parseFloat(document.getElementById('m5-costo')  ? document.getElementById('m5-costo').value  : 0) || 0;
+  var precio  = parseFloat(document.getElementById('m5-precio') ? document.getElementById('m5-precio').value : 0) || 0;
+  var gastos  = parseFloat(document.getElementById('m5-gastos') ? document.getElementById('m5-gastos').value : 0) || 0;
+  var aporte  = parseFloat(document.getElementById('m5-aporte') ? document.getElementById('m5-aporte').value : 0) || 0;
+  var credito = parseFloat(document.getElementById('m5-credito')? document.getElementById('m5-credito').value: 0) || 0;
+
+  var resultCard = document.getElementById('peq-result');
+  var indGrid    = document.getElementById('indicators-grid');
+  var peqVal     = document.getElementById('peq-value');
+  var peqNote    = document.getElementById('peq-note');
+
+  if (costo > 0 && precio > 0 && gastos > 0) {
+    var margen = precio - costo;
+    if (margen <= 0) {
+      if (peqVal)  peqVal.textContent  = '⚠️ Error';
+      if (peqNote) peqNote.textContent = 'El precio debe ser mayor al costo unitario.';
+      if (resultCard) resultCard.classList.add('show');
+      return;
+    }
+    var pe = Math.ceil(gastos / margen);
+    if (peqVal)  peqVal.textContent  = pe.toLocaleString() + ' unidades';
+    if (peqNote) peqNote.textContent = 'Tu negocio cubre costos desde la unidad #' + (pe+1).toLocaleString() + ' vendida al mes.';
+    if (resultCard) resultCard.classList.add('show');
+
+    var indMargen  = document.getElementById('ind-margen');
+    var indTotalInv = document.getElementById('ind-total-inv');
+    if (indMargen)   indMargen.textContent   = '$' + margen.toFixed(2);
+    if (indTotalInv) indTotalInv.textContent = '$' + (aporte + credito).toLocaleString();
+    if (indGrid) indGrid.style.display = 'grid';
+    calcIndicadores();
+  } else {
+    if (resultCard) resultCard.classList.remove('show');
+    if (indGrid)    indGrid.style.display = 'none';
+  }
+}
+
+// ===================================================
+// PERSISTENCIA — LOCALSTORAGE
+// ===================================================
+var ALL_FIELDS = [
+  'm1-nombre','m1-razon','m1-sector','m1-tipo','m1-provincia','m1-canton',
+  'm1-direccion','m1-tel','m1-email','m1-mision','m1-vision','m1-valores',
+  'm2-oportunidad','m2-producto','m2-presentacion','m2-categoria','m2-monto','m2-destino',
+  'm2-ingrediente','m2-secundarios','m2-vida-util','m2-empaque','m2-ventaja',
+  'm2-registro','m2-norma','m2-cap-prod',
+  'm3-som','m3-muestra','m3-pct-premium','m3-canales',
+  'foda-f','foda-o','foda-d','foda-a',
+  'm4-ubicacion','m4-area','m4-cap-instalada','m4-cap-pct',
+  'm5-aporte','m5-credito','m5-costo','m5-precio','m5-gastos',
+  'm5-proyectados','m5-tasa','m5-van','m5-tir','m5-pri'
+];
+
+function saveAndUpdate() {
+  var data = {};
+  ALL_FIELDS.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) data[id] = el.value;
+  });
+  data._flujoSteps   = flujoSteps;
+  data._m4Productos  = m4Productos;
+  data._m4Recursos   = m4Recursos;
+  data._m4Activos    = m4Activos;
+  data._m4Procesos   = m4Procesos;
+  data._m5MpRows    = m5MpRows;
+  data._m5GfRows    = m5GfRows;
+  // Plano image
+  var planoImg = document.getElementById('plano-preview');
+  if (planoImg && planoImg.src && planoImg.src.indexOf('data:') === 0) data._plano = planoImg.src;
+  data._competidores = competidores;
+  data._riesgos      = riesgos;
+  data._objetivos    = objetivosData;
+  var logo = document.getElementById('logo-preview');
+  if (logo && logo.src && logo.src.indexOf('data:') === 0) data._logo = logo.src;
+  localStorage.setItem('emprende_ueser_data', JSON.stringify(data));
+  updateProgress();
+}
+
+function loadFromStorage() {
+  var raw = localStorage.getItem('emprende_ueser_data');
+  if (!raw) return;
+  try {
+    var data = JSON.parse(raw);
+    Object.keys(data).forEach(function(id) {
+      if (id.charAt(0) === '_') return;
+      var el = document.getElementById(id);
+      if (el) el.value = data[id];
+    });
+    if (data._flujoSteps)   { flujoSteps    = data._flujoSteps;   renderFlujo(); }
+    if (data._competidores) { competidores  = data._competidores; renderCompetidores(); }
+    if (data._riesgos)      { riesgos       = data._riesgos;      renderRiesgos(); }
+    if (data._objetivos)    { objetivosData = data._objetivos;    renderObjetivos(); }
+    if (data._m4Productos)  { m4Productos = data._m4Productos;   renderProductos(); }
+    if (data._m4Recursos)   { m4Recursos  = data._m4Recursos;    renderRecursos();  }
+    if (data._m4Activos)    { m4Activos   = data._m4Activos;     renderActivos();   }
+    if (data._m4Procesos)   { m4Procesos  = data._m4Procesos;    renderProcesos();  }
+    if (data._m5MpRows)     { m5MpRows    = data._m5MpRows;      renderMpTable();   }
+    if (data._m5GfRows)     { m5GfRows    = data._m5GfRows;      renderGfTable();   }
+    if (data._plano) {
+      var planoImg = document.getElementById('plano-preview');
+      var planoPh  = document.getElementById('plano-placeholder');
+      if (planoImg) { planoImg.src = data._plano; planoImg.style.display = 'block'; }
+      if (planoPh)  planoPh.style.display = 'none';
+    }
+    ['f','o','d','a'].forEach(function(q) {
+      var el = document.getElementById('foda-' + q);
+      if (el && el.value) renderFodaChips(q, el.value);
+    });
+    if (data._logo) {
+      var logo = document.getElementById('logo-preview');
+      var ph   = document.getElementById('logo-placeholder');
+      if (logo) { logo.src = data._logo; logo.style.display = 'block'; }
+      if (ph)   ph.style.display = 'none';
+    }
+  } catch(e) { console.warn('Error cargando datos:', e); }
+  calcFinanciero();
+  updateProgress();
+}
+
+// ===================================================
+// RESUMEN / EXPORTACIÓN
+// ===================================================
+function gv(id) {
+  var el = document.getElementById(id);
+  return el ? (el.value || '') : '';
+}
+
+function buildSummary() {
+  var costo  = parseFloat(gv('m5-costo'))  || 0;
+  var precio = parseFloat(gv('m5-precio')) || 0;
+  var gastos = parseFloat(gv('m5-gastos')) || 0;
+  var margen = precio - costo;
+  var peq = (costo > 0 && precio > costo && gastos > 0)
+    ? Math.ceil(gastos / margen).toLocaleString() + ' unidades/mes'
+    : '— (datos incompletos)';
+
+  var flujoHTML = flujoSteps.length
+    ? flujoSteps.map(function(s,i){ return (i+1) + '. ' + s; }).join('<br>')
+    : '—';
+  var compHTML = competidores.length
+    ? competidores.map(function(c){ return c.nombre + ' · $' + c.precio + ' · ' + c.ventaja; }).join('<br>')
+    : '—';
+  var riesgoHTML = riesgos.length
+    ? riesgos.map(function(r){ return '[' + r.nivel + '] ' + r.riesgo + ' → ' + r.mitigacion; }).join('<br>')
+    : '—';
+
+  var logoEl = document.getElementById('logo-preview');
+  var logoSrc = (logoEl && logoEl.style.display !== 'none' && logoEl.src.indexOf('data:') === 0)
+    ? '<img src="' + logoEl.src + '" style="max-height:60px;border-radius:6px;margin-bottom:.5rem"><br>'
+    : '';
+
+  var objRows = AREAS.map(function(a) {
+    return '<tr style="border-bottom:1px solid var(--border)">'
+         + '<td style="padding:.4rem .7rem;font-weight:700;font-size:.75rem;white-space:nowrap">' + a.icon + ' ' + a.label + '</td>'
+         + '<td style="padding:.4rem .7rem">' + (objetivosData[a.id] || '<span style="color:var(--muted)">—</span>') + '</td>'
+         + '</tr>';
+  }).join('');
+
+  function row(label, val) {
+    if (!val || val === '') return '';
+    return '<div class="summary-row"><strong>' + label + '</strong> ' + val + '</div>';
+  }
+
+  var html = '<div class="summary-section">'
+    + '<h6>📌 Módulo 1 — Identidad Corporativa</h6>'
+    + logoSrc
+    + row('Nombre Comercial', gv('m1-nombre'))
+    + row('Razón Social',     gv('m1-razon'))
+    + row('Sector / Tipo',    gv('m1-sector') + ' · ' + gv('m1-tipo'))
+    + row('Ubicación',        gv('m1-canton') + ', ' + gv('m1-provincia'))
+    + row('Contacto',         gv('m1-tel') + ' · ' + gv('m1-email'))
+    + row('Misión',           gv('m1-mision'))
+    + row('Visión',           gv('m1-vision'))
+    + row('Valores',          gv('m1-valores'))
+    + '</div>'
+
+    + '<div class="summary-section">'
+    + '<h6>🎯 Objetivos Estratégicos</h6>'
+    + '<table style="width:100%;border-collapse:collapse;font-size:.82rem">'
+    + '<thead><tr style="background:var(--cocoa);color:#fff">'
+    + '<th style="padding:.45rem .7rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;border-radius:6px 0 0 0">Área Clave</th>'
+    + '<th style="padding:.45rem .7rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;border-radius:0 6px 0 0">Objetivo Estratégico</th>'
+    + '</tr></thead><tbody>' + objRows + '</tbody></table>'
+    + '</div>'
+
+    + '<div class="summary-section">'
+    + '<h6>🌿 Módulo 2 — Producto</h6>'
+    + row('Oportunidad',       gv('m2-oportunidad'))
+    + row('Producto',          gv('m2-producto'))
+    + row('Presentación',      gv('m2-presentacion'))
+    + row('Categoría',         gv('m2-categoria'))
+    + row('Ing. Principal',    gv('m2-ingrediente'))
+    + row('Ing. Secundarios',  gv('m2-secundarios'))
+    + row('Empaque',           gv('m2-empaque'))
+    + row('Vida útil',         gv('m2-vida-util'))
+    + row('Propuesta de valor',gv('m2-ventaja'))
+    + row('Certificación',     gv('m2-norma'))
+    + row('Cap. Producción',   gv('m2-cap-prod') ? gv('m2-cap-prod') + ' u/mes' : '')
+    + row('Inversión',         gv('m2-monto') ? '$' + gv('m2-monto') + ' USD' : '')
+    + row('Destino Fondos',    gv('m2-destino'))
+    + '</div>'
+
+    + '<div class="summary-section">'
+    + '<h6>📊 Módulo 3 — Mercado</h6>'
+    + row('Mercado Objetivo',  gv('m3-som'))
+    + row('Canales',           gv('m3-canales'))
+    + '<div class="summary-row"><strong>Competidores</strong> <span style="font-size:.82rem">' + compHTML + '</span></div>'
+    + '</div>'
+
+    + '<div class="summary-section">'
+    + '<h6>🔷 Análisis FODA</h6>'
+    + '<table style="width:100%;border-collapse:collapse;font-size:.81rem">'
+    + '<thead><tr>'
+    + '<th style="background:#2A9D5C;color:#fff;padding:.4rem .7rem;border-radius:6px 0 0 0;font-size:.72rem">💪 FORTALEZAS</th>'
+    + '<th style="background:#3B82F6;color:#fff;padding:.4rem .7rem;border-radius:0 6px 0 0;font-size:.72rem">🚀 OPORTUNIDADES</th>'
+    + '</tr></thead><tbody><tr>'
+    + '<td style="padding:.55rem .7rem;border:1px solid var(--border);vertical-align:top;white-space:pre-line">' + gv('foda-f') + '</td>'
+    + '<td style="padding:.55rem .7rem;border:1px solid var(--border);vertical-align:top;white-space:pre-line">' + gv('foda-o') + '</td>'
+    + '</tr><tr>'
+    + '<th style="background:#F5A623;color:var(--cocoa);padding:.4rem .7rem;font-size:.72rem">⚠️ DEBILIDADES</th>'
+    + '<th style="background:#E05C45;color:#fff;padding:.4rem .7rem;font-size:.72rem">🌩️ AMENAZAS</th>'
+    + '</tr><tr>'
+    + '<td style="padding:.55rem .7rem;border:1px solid var(--border);vertical-align:top;white-space:pre-line">' + gv('foda-d') + '</td>'
+    + '<td style="padding:.55rem .7rem;border:1px solid var(--border);vertical-align:top;white-space:pre-line">' + gv('foda-a') + '</td>'
+    + '</tr></tbody></table>'
+    + '</div>'
+
+    + '<div class="summary-section">'
+    + '<h6>⚙️ Módulo 4 — Plan Técnico</h6>'
+
+    + (gv('m4-ubicacion') || gv('m4-area') ? '<div class="sum-subsection-title">📍 Datos de la Planta</div>' : '')
+    + row('Ubicación / Local',  gv('m4-ubicacion'))
+    + row('Área',               gv('m4-area') ? gv('m4-area') + ' m²' : '')
+    + row('Capacidad instalada',gv('m4-cap-instalada') ? gv('m4-cap-instalada') + ' unid/mes' : '')
+    + row('Capacidad Año 1',    gv('m4-cap-pct')       ? gv('m4-cap-pct') + '%' : '')
+
+    + (m4Productos.length ? (
+        '<div class="sum-subsection-title">📦 Objetivos de Producción</div>'
+        + '<table class="sum-mini-table"><thead><tr><th>N°</th><th>Producto / Servicio</th><th>Unidad</th><th>Cant./Mes</th></tr></thead><tbody>'
+        + m4Productos.map(function(p,i){
+            return '<tr><td>'+(i+1)+'</td><td>'+(p.nombre||'—')+'</td><td>'+(p.unidad||'—')+'</td><td>'+(p.cantidad||'—')+'</td></tr>';
+          }).join('')
+        + '</tbody></table>'
+      ) : '')
+
+    + (m4Recursos.length ? (
+        '<div class="sum-subsection-title">🧱 Recursos Materiales</div>'
+        + '<table class="sum-mini-table"><thead><tr><th>N°</th><th>Recurso</th><th>Detalle</th><th>Cant.</th><th>Unidad</th></tr></thead><tbody>'
+        + m4Recursos.map(function(r,i){
+            return '<tr><td>'+(i+1)+'</td><td>'+(r.nombre||'—')+'</td><td>'+(r.detalle||'—')+'</td><td>'+(r.cantidad||'—')+'</td><td>'+(r.unidad||'—')+'</td></tr>';
+          }).join('')
+        + '</tbody></table>'
+      ) : '')
+
+    + (m4Activos.length ? (
+        '<div class="sum-subsection-title">🏭 Activos Fijos</div>'
+        + '<table class="sum-mini-table"><thead><tr><th>N°</th><th>Activo</th><th>Área</th><th>Característica</th><th>Cant.</th></tr></thead><tbody>'
+        + m4Activos.map(function(a,i){
+            return '<tr><td>'+(i+1)+'</td><td>'+(a.nombre||'—')+'</td><td>'+(a.area||'—')+'</td><td>'+(a.caract||'—')+'</td><td>'+(a.cantidad||'—')+'</td></tr>';
+          }).join('')
+        + '</tbody></table>'
+      ) : '')
+
+    + (function(){
+        var ops  = (m4Procesos.operativo  ||[]).filter(function(x){return x.trim();});
+        var adm  = (m4Procesos.admin      ||[]).filter(function(x){return x.trim();});
+        var com  = (m4Procesos.comercial  ||[]).filter(function(x){return x.trim();});
+        if (!ops.length && !adm.length && !com.length) return '';
+        var html = '<div class="sum-subsection-title">🔄 Procesos de Producción</div>'
+                 + '<div class="sum-procesos-grid">';
+        if (ops.length) {
+          html += '<div class="sum-proceso-block sum-op">'
+                + '<div class="sum-proceso-hdr">⚙️ Procesos Operativos</div>'
+                + ops.map(function(x){ return '<div class="sum-proceso-item">• '+x+'</div>'; }).join('')
+                + '</div>';
+        }
+        if (adm.length) {
+          html += '<div class="sum-proceso-block sum-ad">'
+                + '<div class="sum-proceso-hdr">📋 Procesos Administrativos</div>'
+                + adm.map(function(x){ return '<div class="sum-proceso-item">• '+x+'</div>'; }).join('')
+                + '</div>';
+        }
+        if (com.length) {
+          html += '<div class="sum-proceso-block sum-co">'
+                + '<div class="sum-proceso-hdr">🛒 Procesos Comerciales</div>'
+                + com.map(function(x){ return '<div class="sum-proceso-item">• '+x+'</div>'; }).join('')
+                + '</div>';
+        }
+        html += '</div>';
+        return html;
+      })()
+
+    + (function(){
+        var svgEl = document.getElementById('flujo-svg');
+        if (!svgEl || !flujoSteps.length) return '';
+        var clone = svgEl.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.setAttribute('width',  '100%');
+        clone.setAttribute('preserveAspectRatio','xMidYMid meet');
+        var wrapper = document.createElement('div');
+        wrapper.appendChild(clone);
+        return '<div class="sum-subsection-title">📊 Flujograma de Proceso</div>'
+             + '<div style="overflow:hidden;border-radius:10px;border:1.5px solid var(--border);padding:.75rem;background:#fff;text-align:center">'
+             + wrapper.innerHTML + '</div>';
+      })()
+
+    + (function(){
+        var planoEl = document.getElementById('plano-preview');
+        if (!planoEl || planoEl.style.display === 'none' || !planoEl.src || planoEl.src.indexOf('data:') !== 0) return '';
+        return '<div class="sum-subsection-title">🗺️ Plano de la Planta / Local</div>'
+             + '<div style="border-radius:10px;border:1.5px solid var(--border);padding:.75rem;background:#fff;text-align:center">'
+             + '<img src="' + planoEl.src + '" style="max-width:100%;max-height:260px;border-radius:8px;display:block;margin:0 auto">'
+             + '</div>';
+      })()
+
+    + '</div>'
+
+    + '<div class="summary-section">'
+    + '<h6>💰 Módulo 5 — Finanzas</h6>'
+    + (m5MpRows.length ? (
+        '<div class="sum-subsection-title">🧪 Estructura de Costo — Materia Prima</div>'
+        + '<table class="sum-mini-table"><thead><tr>'
+        + '<th>N°</th><th>Producto</th><th>Presentación</th><th>Precio ($)</th><th>Cant.</th><th>P. Unitario ($)</th>'
+        + '</tr></thead><tbody>'
+        + m5MpRows.map(function(r,i){
+            return '<tr><td>'+(i+1)+'</td><td>'+(r.producto||'—')+'</td><td>'+(r.presentacion||'—')+'</td>'
+                 + '<td>$'+(r.precio||0)+'</td><td>'+(r.cantidades||'—')+'</td>'
+                 + '<td style="font-weight:700;color:var(--amber-d)">$'+(r.unitario||0).toFixed(4)+'</td></tr>';
+          }).join('')
+        + '</tbody><tfoot><tr>'
+        + '<td colspan="5" style="text-align:right;font-weight:700;font-size:.75rem;padding:.3rem .5rem;background:var(--cream)">TOTAL COSTO UNITARIO:</td>'
+        + '<td style="font-weight:800;color:var(--amber-d);background:#FFF3DC;padding:.3rem .5rem">$'
+        + m5MpRows.reduce(function(s,r){return s+(r.unitario||0);},0).toFixed(4)
+        + '</td></tr></tfoot></table>'
+      ) : '')
+    + (m5GfRows.length ? (
+        '<div class="sum-subsection-title">📋 Gastos Fijos Mensuales</div>'
+        + '<table class="sum-mini-table"><thead><tr><th>N°</th><th>Rubro</th><th>Precio (USD)</th></tr></thead><tbody>'
+        + m5GfRows.map(function(r,i){
+            return '<tr><td>'+(i+1)+'</td><td>'+(r.rubro||'—')+'</td><td>$'+(parseFloat(r.precio)||0).toFixed(2)+'</td></tr>';
+          }).join('')
+        + '</tbody><tfoot><tr><td colspan="2" style="text-align:right;font-weight:700;font-size:.75rem;padding:.3rem .5rem;background:var(--cream)">TOTAL:</td>'
+        + '<td style="font-weight:800;color:var(--amber-d);background:#FFF3DC;padding:.3rem .5rem">$'
+        + m5GfRows.reduce(function(s,r){return s+(parseFloat(r.precio)||0);},0).toFixed(2)
+        + '</td></tr></tfoot></table>'
+      ) : '')
+    + row('Costo Unitario',    '$' + gv('m5-costo'))
+    + row('Precio de Venta',   '$' + gv('m5-precio'))
+    + row('Gastos Fijos/mes',  '$' + gv('m5-gastos'))
+    + '<div class="summary-row" style="font-weight:700;color:var(--amber-d)"><strong>Punto de Equilibrio</strong> ' + peq + '</div>'
+    + '<div class="summary-row" style="font-size:.82rem">'  
+    + '<strong style="min-width:140px">VAN / TIR / PRI</strong> '
+    + '$' + gv('m5-van') + ' USD &nbsp;·&nbsp; ' + gv('m5-tir') + '% &nbsp;·&nbsp; ' + gv('m5-pri')
+    + '</div>'
+    + (gv('m5-proyectados') ? '<div class="summary-row"><strong>Prod. Proyectados</strong> ' + gv('m5-proyectados') + ' u/mes</div>' : '')
+    + '</div>'
+
+    + '<div class="summary-section">'
+    + '<h6>⚠️ Módulo 6 — Riesgos</h6>'
+    + '<div style="font-size:.83rem;line-height:1.7">' + riesgoHTML + '</div>'
+    + '</div>';
+
+  var sc = document.getElementById('summary-content');
+  if (sc) sc.innerHTML = html;
+}
+
+// ===================================================
+// IMPRIMIR / PDF
+// ===================================================
+function printPlan() {
+  buildSummary();
+  var empresa  = gv('m1-nombre') || 'Mi Empresa';
+  var original = document.title;
+  document.title = 'Plan de Negocios – ' + empresa;
+  window.print();
+  document.title = original;
+}
+
+// ===================================================
+// EXPORTAR .TXT
+// ===================================================
+function exportTxt() {
+  var sep  = '═'.repeat(52);
+  var sep2 = '─'.repeat(52);
+  var costo  = parseFloat(gv('m5-costo'))  || 0;
+  var precio = parseFloat(gv('m5-precio')) || 0;
+  var gastos = parseFloat(gv('m5-gastos')) || 0;
+  var margen = precio - costo;
+  var peq = (costo > 0 && precio > costo && gastos > 0)
+    ? Math.ceil(gastos / margen).toLocaleString() + ' unidades/mes'
+    : '— (datos incompletos)';
+
+  var flujoTxt = flujoSteps.length
+    ? flujoSteps.map(function(s,i){ return '  ' + (i+1) + '. ' + s; }).join('\n')
+    : '  (sin pasos registrados)';
+  var compTxt = competidores.length
+    ? competidores.map(function(c,i){ return '  ' + (i+1) + '. ' + c.nombre + ' | Precio: $' + c.precio + ' | ' + c.ventaja; }).join('\n')
+    : '  (sin competidores)';
+  var riesgTxt = riesgos.length
+    ? riesgos.map(function(r,i){ return '  ' + (i+1) + '. [' + r.nivel + '] ' + r.riesgo + '\n     Mitigación: ' + r.mitigacion; }).join('\n')
+    : '  (sin riesgos registrados)';
+
+  function fodaTxt(quad) {
+    var el  = document.getElementById('foda-' + quad);
+    var val = el ? el.value : '';
+    return val.split('\n')
+      .map(function(l){ return l.replace(/^[•\-*]\s*/,'').trim(); })
+      .filter(function(l){ return l.length > 0; })
+      .map(function(l){ return '    • ' + l; }).join('\n') || '    —';
+  }
+
+  var objTxt = AREAS.map(function(a){
+    return '  ' + (a.label + '        ').slice(0,12) + ': ' + (objetivosData[a.id] || '—');
+  }).join('\n');
+
+  var now = new Date().toLocaleDateString('es-EC', { year:'numeric', month:'long', day:'numeric' });
+
+  var txt = sep + '\n'
+    + '        PLAN DE NEGOCIOS — EMPRENDE UESER\n'
+    + '        Generado el ' + now + '\n'
+    + sep + '\n\n'
+    + 'MÓDULO 1 — IDENTIDAD CORPORATIVA\n' + sep2 + '\n'
+    + '  Nombre Comercial : ' + gv('m1-nombre') + '\n'
+    + '  Razón Social     : ' + gv('m1-razon')  + '\n'
+    + '  Sector           : ' + gv('m1-sector') + '\n'
+    + '  Tipo de Empresa  : ' + gv('m1-tipo')   + '\n'
+    + '  Provincia        : ' + gv('m1-provincia') + '\n'
+    + '  Cantón           : ' + gv('m1-canton') + '\n'
+    + '  Dirección        : ' + gv('m1-direccion') + '\n'
+    + '  Teléfono         : ' + gv('m1-tel')    + '\n'
+    + '  Email            : ' + gv('m1-email')  + '\n'
+    + '  Misión           : ' + gv('m1-mision') + '\n'
+    + '  Visión           : ' + gv('m1-vision') + '\n'
+    + '  Valores          : ' + gv('m1-valores') + '\n\n'
+    + 'OBJETIVOS ESTRATÉGICOS POR ÁREA\n' + sep2 + '\n'
+    + objTxt + '\n\n'
+    + 'MÓDULO 2 — OPORTUNIDAD Y PRODUCTO\n' + sep2 + '\n'
+    + '  La Oportunidad   : ' + gv('m2-oportunidad')  + '\n'
+    + '  El Producto      : ' + gv('m2-producto')     + '\n'
+    + '  Presentación     : ' + gv('m2-presentacion') + '\n'
+    + '  Categoría        : ' + gv('m2-categoria')    + '\n'
+    + '  Ing. Principal   : ' + gv('m2-ingrediente')  + '\n'
+    + '  Ing. Secundarios : ' + gv('m2-secundarios')  + '\n'
+    + '  Empaque          : ' + gv('m2-empaque')      + '\n'
+    + '  Vida útil        : ' + gv('m2-vida-util')    + '\n'
+    + '  Propuesta Valor  : ' + gv('m2-ventaja')      + '\n'
+    + '  Norma/Certific.  : ' + gv('m2-norma')        + '\n'
+    + '  Cap. Producción  : ' + gv('m2-cap-prod') + ' u/mes\n'
+    + '  Inversión        : $' + gv('m2-monto') + ' USD\n'
+    + '  Destino Fondos   : ' + gv('m2-destino')      + '\n\n'
+    + 'MÓDULO 3 — ANÁLISIS DE MERCADO\n' + sep2 + '\n'
+    + '  Mercado Objetivo : ' + gv('m3-som')     + '\n'
+    + '  Canales          : ' + gv('m3-canales') + '\n'
+    + '  Competidores:\n' + compTxt + '\n\n'
+    + 'ANÁLISIS FODA\n' + sep2 + '\n'
+    + '  FORTALEZAS:\n'   + fodaTxt('f') + '\n\n'
+    + '  OPORTUNIDADES:\n' + fodaTxt('o') + '\n\n'
+    + '  DEBILIDADES:\n'  + fodaTxt('d') + '\n\n'
+    + '  AMENAZAS:\n'     + fodaTxt('a') + '\n\n'
+    + 'MÓDULO 4 — PLAN TÉCNICO\n' + sep2 + '\n'
+    + '  Ubicación        : ' + gv('m4-ubicacion')     + '\n'
+    + '  Área (m²)        : ' + gv('m4-area')          + '\n'
+    + '  Capacidad        : ' + gv('m4-cap-instalada') + ' u/mes (Año 1: ' + gv('m4-cap-pct') + '%)\n'
+    + '  Flujograma:\n' + flujoTxt + '\n\n'
+    + 'MÓDULO 5 — ESTRUCTURA FINANCIERA\n' + sep2 + '\n'
+    + '  Aporte Propio    : $' + gv('m5-aporte')  + ' USD\n'
+    + '  Crédito Bancario : $' + gv('m5-credito') + ' USD\n'
+    + '  Costo Unitario   : $' + gv('m5-costo')   + ' USD\n'
+    + '  Precio de Venta  : $' + gv('m5-precio')  + ' USD\n'
+    + '  Gastos Fijos/mes : $' + gv('m5-gastos')  + ' USD\n'
+    + '  PUNTO EQUILIBRIO : ' + peq + '\n'
+    + '  VAN              : $' + gv('m5-van') + ' USD\n'
+    + '  TIR              : '  + gv('m5-tir') + '%\n'
+    + '  PRI              : '  + gv('m5-pri') + '\n\n'
+    + 'MÓDULO 6 — GESTIÓN DE RIESGOS\n' + sep2 + '\n'
+    + riesgTxt + '\n\n'
+    + sep + '\n'
+    + '  Referencia educativa: ChocoAmaranto S.A.S. — UESER / EmprendeUESER\n'
+    + sep;
+
+  var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+  var url  = URL.createObjectURL(blob);
+  var a    = document.createElement('a');
+  var name = (gv('m1-nombre') || 'mi_empresa').replace(/\s+/g,'_');
+  a.href = url;
+  a.download = 'Plan_de_Negocios_' + name + '.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📄 Archivo .txt descargado correctamente');
+}
+
+// ===================================================
+// VALIDACIÓN ANTES DE AVANZAR
+// ===================================================
+function validateStep(n) {
+  var required = {
+    1: [{ id:'m1-nombre', label:'Nombre Comercial' }, { id:'m1-razon', label:'Razón Social' }],
+    2: [{ id:'m2-oportunidad', label:'La Oportunidad' }, { id:'m2-producto', label:'Descripción del Producto' }],
+    3: [{ id:'m3-som', label:'Mercado Objetivo' }],
+    4: [], 5: [], 6: [], 7: []
+  };
+  var fields  = required[n] || [];
+  var missing = [];
+  fields.forEach(function(f) {
+    var el = document.getElementById(f.id);
+    if (!el || !el.value.trim()) {
+      missing.push(f.label);
+      if (el) {
+        el.classList.add('field-error');
+        el.addEventListener('input', function() { el.classList.remove('field-error'); }, { once: true });
+      }
+    }
+  });
+  if (missing.length) { showToast('⚠️ Completa: ' + missing.join(', ')); return false; }
+  return true;
+}
+
+// ===================================================
+// REINICIAR
+// ===================================================
+function resetAll() {
+  if (!confirm('¿Seguro que deseas borrar todo el plan y empezar de cero?')) return;
+  localStorage.removeItem('emprende_ueser_data');
+  location.reload();
+}
+
+// ===================================================
+// TOAST
+// ===================================================
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2600);
+}
+
+// ===================================================
+// CONFETTI
+// ===================================================
+function launchConfetti() {
+  var canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999';
+  document.body.appendChild(canvas);
+  var ctx = canvas.getContext('2d');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var colors = ['#F5A623','#3E1F00','#2A9D5C','#3B82F6','#E05C45','#FFF8EE'];
+  var particles = Array.from({ length: 80 }, function() {
+    return {
+      x: Math.random() * canvas.width,
+      y: -10 - Math.random() * 100,
+      r: 4 + Math.random() * 6,
+      d: 1.5 + Math.random() * 2.5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tiltAngle: 0,
+      tiltSpeed: 0.05 + Math.random() * 0.1,
+      tilt: 0
+    };
+  });
+  var frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(function(p) {
+      p.tiltAngle += p.tiltSpeed;
+      p.y   += p.d;
+      p.tilt = Math.sin(p.tiltAngle) * 12;
+      ctx.beginPath();
+      ctx.lineWidth   = p.r;
+      ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt, p.y);
+      ctx.lineTo(p.x + p.tilt + p.r * 0.8, p.y + p.r * 1.2);
+      ctx.stroke();
+    });
+    frame++;
+    if (frame < 120) requestAnimationFrame(draw);
+    else canvas.remove();
+  }
+  draw();
+}
+
+// ===================================================
+// PANTALLA DE BIENVENIDA
+// ===================================================
+function showWelcome() {
+  if (localStorage.getItem('emprende_ueser_data')) return;
+  var overlay = document.createElement('div');
+  overlay.id = 'welcome-overlay';
+  overlay.innerHTML = [
+    '<div class="welcome-box">',
+    '<div style="font-size:3rem;margin-bottom:.5rem">🍫</div>',
+    '<div style="font-family:Syne,sans-serif;font-weight:800;font-size:1.5rem;color:var(--cocoa);line-height:1.2;margin-bottom:.5rem">',
+    '¡Bienvenido a<br><span style="color:var(--amber-d)">EmprendeUESER!</span></div>',
+    '<p style="font-size:.88rem;color:var(--muted);max-width:280px;margin:0 auto .75rem">',
+    'Construye tu <strong>Plan de Negocios profesional</strong> paso a paso, ',
+    'usando como guía el caso real de <strong>ChocoAmaranto S.A.S.</strong></p>',
+    '<div class="welcome-steps">',
+    '<div class="ws"><span>1</span> Completa cada módulo</div>',
+    '<div class="ws"><span>2</span> Usa el botón Ejemplo para orientarte</div>',
+    '<div class="ws"><span>3</span> Tu progreso se guarda automáticamente</div>',
+    '<div class="ws"><span>4</span> Exporta o imprime tu plan al finalizar</div>',
+    '</div>',
+    '<button onclick="dismissWelcome()" style="background:linear-gradient(135deg,var(--amber-d),var(--amber));',
+    'color:var(--cocoa);border:none;border-radius:12px;font-weight:700;font-family:DM Sans,sans-serif;',
+    'font-size:.95rem;padding:.75rem 2rem;cursor:pointer;margin-top:.75rem">',
+    '¡Comenzar ahora! 🚀</button></div>'
+  ].join('');
+  document.body.appendChild(overlay);
+}
+function dismissWelcome() {
+  var el = document.getElementById('welcome-overlay');
+  if (el) { el.style.opacity = '0'; setTimeout(function(){ el.remove(); }, 300); }
+}
+
+// ===================================================
+// EXPORTAR WORD (.docx) — usando docx.js CDN
+// ===================================================
+function exportWord() {
+  var btn = document.getElementById('btn-export-word');
+  if (btn) { btn.querySelector('.export-label').textContent = 'Generando...'; btn.disabled = true; }
+
+  // Wait a tick so UI updates before heavy processing
+  setTimeout(function() {
+    try {
+      _buildWordDoc();
+    } catch(e) {
+      console.error('exportWord error:', e);
+      showToast('Error al generar el Word: ' + e.message);
+      if (btn) { btn.querySelector('.export-label').textContent = 'Word (.docx)'; btn.disabled = false; }
+    }
+  }, 80);
+}
+
+function _buildWordDoc() {
+  const btn = document.getElementById('btn-export-word');
+
+  // Acceso robusto: intenta detectar la librería en window o en el ámbito global
+  let D = null;
+  try {
+    D = window.docx || (typeof docx !== 'undefined' ? docx : null);
+  } catch (e) {
+    D = null;
+  }
+
+  if (!D || typeof saveAs === 'undefined') {
+    showToast('La librería Word no está cargada aún. Intenta en un momento.');
+    if (btn) { btn.querySelector('.export-label').textContent = 'Word (.docx)'; btn.disabled = false; }
+    return;
+  }
+
+  var empresa = gv('m1-nombre') || 'Mi Empresa';
+
+  // ── Helpers ──────────────────────────────────────
+  var DARK  = '3E1F00';
+  var AMBER = 'D4891A';
+  var WHITE = 'FFFFFF';
+  var CREAM = 'FFF8EE';
+  var BLUE  = '002060';
+  var GREEN_D = '375623';
+  var BROWN   = '7B3F00';
+
+  var bdr = { style: 'single', size: 1, color: 'CCCCCC' };
+  var borders = { top: bdr, bottom: bdr, left: bdr, right: bdr };
+
+  function h1(txt) {
+    return new D.Paragraph({
+      children: [new D.TextRun({ text: txt, bold: true, size: 32, font: 'Arial', color: DARK })],
+      spacing: { before: 400, after: 200 },
+      border: { bottom: { style: 'single', size: 8, color: AMBER, space: 1 } }
+    });
+  }
+  function h2(txt) {
+    return new D.Paragraph({
+      children: [new D.TextRun({ text: txt, bold: true, size: 26, font: 'Arial', color: AMBER })],
+      spacing: { before: 280, after: 120 }
+    });
+  }
+  function h3(txt) {
+    return new D.Paragraph({
+      children: [new D.TextRun({ text: txt, bold: true, size: 22, font: 'Arial', color: DARK })],
+      spacing: { before: 200, after: 80 }
+    });
+  }
+  function para(txt, opts) {
+    opts = opts || {};
+    return new D.Paragraph({
+      children: [new D.TextRun({
+        text: txt || '',
+        size:  opts.size  || 22,
+        font:  opts.font  || 'Arial',
+        color: opts.color || DARK,
+        bold:  opts.bold  || false,
+        italics: opts.italic || false
+      })],
+      spacing: { before: opts.before || 40, after: opts.after || 40 }
+    });
+  }
+  function labelVal(label, val) {
+    if (!val || val.trim() === '' || val.trim() === '—' || val.trim() === ' · ') return null;
+    return new D.Paragraph({
+      children: [
+        new D.TextRun({ text: label + ': ', bold: true, size: 22, font: 'Arial', color: DARK }),
+        new D.TextRun({ text: val,           bold: false, size: 22, font: 'Arial', color: '4A4A4A' })
+      ],
+      spacing: { before: 40, after: 40 }
+    });
+  }
+  function spacer() {
+    return new D.Paragraph({ children: [new D.TextRun('')], spacing: { before: 60, after: 60 } });
+  }
+  function pageBreak() {
+    return new D.Paragraph({ children: [new D.PageBreak()] });
+  }
+
+  // ── Header/Footer shaded row helper ──────────────
+  function headerRow(cols, colWidths) {
+    return new D.TableRow({
+      children: cols.map(function(c, i) {
+        return new D.TableCell({
+          borders: borders,
+          width: { size: colWidths[i], type: 'dxa' },
+          shading: { fill: DARK, type: 'clear' },
+          margins: { top: 60, bottom: 60, left: 100, right: 100 },
+          children: [new D.Paragraph({
+            children: [new D.TextRun({ text: c, bold: true, size: 18, font: 'Arial', color: WHITE })]
+          })]
+        });
+      })
+    });
+  }
+  function dataRow(cols, colWidths, shade) {
+    return new D.TableRow({
+      children: cols.map(function(c, i) {
+        return new D.TableCell({
+          borders: borders,
+          width: { size: colWidths[i], type: 'dxa' },
+          shading: { fill: shade ? 'F5F0EB' : WHITE, type: 'clear' },
+          margins: { top: 60, bottom: 60, left: 100, right: 100 },
+          children: [new D.Paragraph({
+            children: [new D.TextRun({ text: String(c || '—'), size: 20, font: 'Arial', color: DARK })]
+          })]
+        });
+      })
+    });
+  }
+
+  // ── Sección coloreada header (FODA/Procesos) ─────
+  function colorHeaderRow(txt, fill, colWidths) {
+    var total = colWidths.reduce(function(a,b){return a+b;}, 0);
+    return new D.TableRow({
+      children: [new D.TableCell({
+        borders: borders,
+        width: { size: total, type: 'dxa' },
+        shading: { fill: fill, type: 'clear' },
+        columnSpan: colWidths.length,
+        margins: { top: 80, bottom: 80, left: 120, right: 120 },
+        children: [new D.Paragraph({
+          children: [new D.TextRun({ text: txt, bold: true, size: 22, font: 'Arial', color: WHITE })]
+        })]
+      })]
+    });
+  }
+
+  // ── Bullet item ───────────────────────────────────
+  function bullet(txt) {
+    return new D.Paragraph({
+      numbering: { reference: 'bullets', level: 0 },
+      children: [new D.TextRun({ text: txt || '', size: 22, font: 'Arial', color: DARK })]
+    });
+  }
+
+  // ═══════════════════════════════════════════════════
+  // BUILD DOCUMENT CONTENT
+  // ═══════════════════════════════════════════════════
+  var children = [];
+
+  // ── PORTADA ────────────────────────────────────────
+  children.push(spacer(), spacer(), spacer());
+  children.push(new D.Paragraph({
+    children: [new D.TextRun({ text: 'PLAN DE NEGOCIOS', bold: true, size: 56, font: 'Arial', color: DARK })],
+    alignment: 'center',
+    spacing: { before: 200, after: 160 }
+  }));
+  children.push(new D.Paragraph({
+    children: [new D.TextRun({ text: empresa.toUpperCase(), bold: true, size: 40, font: 'Arial', color: AMBER })],
+    alignment: 'center',
+    spacing: { before: 80, after: 80 }
+  }));
+  if (gv('m1-razon')) {
+    children.push(new D.Paragraph({
+      children: [new D.TextRun({ text: gv('m1-razon'), size: 28, font: 'Arial', color: '6B3A1F' })],
+      alignment: 'center',
+      spacing: { before: 60, after: 60 }
+    }));
+  }
+  var now = new Date().toLocaleDateString('es-EC', { year:'numeric', month:'long', day:'numeric' });
+  children.push(new D.Paragraph({
+    children: [new D.TextRun({ text: now, size: 22, font: 'Arial', color: '8C7B70' })],
+    alignment: 'center',
+    spacing: { before: 120, after: 60 }
+  }));
+  children.push(spacer(), spacer());
+  children.push(new D.Paragraph({
+    children: [new D.TextRun({ text: 'Referencia educativa: ChocoAmaranto S.A.S. — EmprendeUESER', size: 18, font: 'Arial', color: '8C7B70', italics: true })],
+    alignment: 'center'
+  }));
+  children.push(pageBreak());
+
+  // ── MÓDULO 1: IDENTIDAD ────────────────────────────
+  children.push(h1('MÓDULO 1 — Identidad Corporativa'));
+  var m1fields = [
+    ['Nombre Comercial', gv('m1-nombre')], ['Razón Social', gv('m1-razon')],
+    ['Sector', gv('m1-sector')],           ['Tipo de Empresa', gv('m1-tipo')],
+    ['Provincia', gv('m1-provincia')],     ['Cantón', gv('m1-canton')],
+    ['Dirección', gv('m1-direccion')],     ['Teléfono', gv('m1-tel')],
+    ['Email', gv('m1-email')]
+  ];
+  m1fields.forEach(function(f) { var p = labelVal(f[0], f[1]); if (p) children.push(p); });
+
+  if (gv('m1-mision') || gv('m1-vision') || gv('m1-valores')) {
+    children.push(spacer(), h2('Filosofía Empresarial'));
+    var m1b = [
+      ['Misión', gv('m1-mision')], ['Visión', gv('m1-vision')], ['Valores', gv('m1-valores')]
+    ];
+    m1b.forEach(function(f) { var p = labelVal(f[0], f[1]); if (p) children.push(p); });
+  }
+
+  // Objetivos Estratégicos
+  var hasObj = AREAS.some(function(a){ return (objetivosData[a.id]||'').trim(); });
+  if (hasObj) {
+    children.push(spacer(), h2('Objetivos Estratégicos por Área'));
+    var objW = [2800, 6200];
+    var objRows = [headerRow(['Área Clave', 'Objetivo Estratégico'], objW)];
+    AREAS.forEach(function(a, i) {
+      var val = objetivosData[a.id] || '—';
+      objRows.push(dataRow([a.icon + ' ' + a.label, val], objW, i % 2 === 1));
+    });
+    children.push(new D.Table({ width: { size: 9000, type: 'dxa' }, columnWidths: objW, rows: objRows }));
+  }
+  children.push(pageBreak());
+
+  // ── MÓDULO 2: PRODUCTO ─────────────────────────────
+  children.push(h1('MÓDULO 2 — Oportunidad y Producto'));
+  var m2fields = [
+    ['La Oportunidad', gv('m2-oportunidad')],      ['El Producto', gv('m2-producto')],
+    ['Presentación', gv('m2-presentacion')],        ['Categoría', gv('m2-categoria')],
+    ['Ingrediente Principal', gv('m2-ingrediente')],['Ingredientes Secundarios', gv('m2-secundarios')],
+    ['Empaque', gv('m2-empaque')],                  ['Vida Útil', gv('m2-vida-util')],
+    ['Propuesta de Valor', gv('m2-ventaja')],       ['Registro Sanitario', gv('m2-registro')],
+    ['Norma / Certificación', gv('m2-norma')],
+    ['Capacidad de Producción', gv('m2-cap-prod') ? gv('m2-cap-prod') + ' unidades/mes' : ''],
+    ['Inversión Solicitada', gv('m2-monto') ? '$' + gv('m2-monto') + ' USD' : ''],
+    ['Destino de Fondos', gv('m2-destino')]
+  ];
+  m2fields.forEach(function(f) { var p = labelVal(f[0], f[1]); if (p) children.push(p); });
+  children.push(pageBreak());
+
+  // ── MÓDULO 3: MERCADO ──────────────────────────────
+  children.push(h1('MÓDULO 3 — Análisis de Mercado'));
+  [['Mercado Objetivo (SOM)', gv('m3-som')], ['Muestra', gv('m3-muestra') ? gv('m3-muestra') + ' personas' : ''],
+   ['% Premium', gv('m3-pct-premium') ? gv('m3-pct-premium') + '%' : ''], ['Canales', gv('m3-canales')]]
+  .forEach(function(f){ var p = labelVal(f[0], f[1]); if(p) children.push(p); });
+
+  // Competidores table
+  if (competidores.length) {
+    children.push(spacer(), h2('Análisis de Competencia'));
+    var cW = [3000, 2000, 4000];
+    var cRows = [headerRow(['Competidor', 'Precio ($)', 'Ventaja / Desventaja'], cW)];
+    competidores.forEach(function(c, i) {
+      cRows.push(dataRow([c.nombre, c.precio, c.ventaja], cW, i % 2 === 1));
+    });
+    children.push(new D.Table({ width: { size: 9000, type: 'dxa' }, columnWidths: cW, rows: cRows }));
+  }
+
+  // FODA table
+  var fodaF = gv('foda-f'), fodaO = gv('foda-o'), fodaD = gv('foda-d'), fodaA = gv('foda-a');
+  if (fodaF || fodaO || fodaD || fodaA) {
+    children.push(spacer(), h2('Análisis FODA'));
+    var fW = [4400, 4400];
+    var fodaRows = [
+      // colorHeaderRow('💪 FORTALEZAS', '2A9D5C', fW.slice(0,1).concat([fW[1]])),
+    ];
+    // 2-col FODA
+    var fItems = fodaF.split('\n').map(function(l){return l.replace(/^[•\-*]\s*/,'').trim();}).filter(Boolean);
+    var oItems = fodaO.split('\n').map(function(l){return l.replace(/^[•\-*]\s*/,'').trim();}).filter(Boolean);
+    var dItems = fodaD.split('\n').map(function(l){return l.replace(/^[•\-*]\s*/,'').trim();}).filter(Boolean);
+    var aItems = fodaA.split('\n').map(function(l){return l.replace(/^[•\-*]\s*/,'').trim();}).filter(Boolean);
+    var maxFA  = Math.max(fItems.length, oItems.length);
+    var maxDA  = Math.max(dItems.length, aItems.length);
+
+    // Header row F/O
+    fodaRows = [
+      new D.TableRow({ children: [
+        new D.TableCell({ borders: borders, width:{size:4400,type:'dxa'}, shading:{fill:'2A9D5C',type:'clear'}, margins:{top:80,bottom:80,left:120,right:120},
+          children:[new D.Paragraph({children:[new D.TextRun({text:'💪 FORTALEZAS',bold:true,size:22,font:'Arial',color:WHITE})]})] }),
+        new D.TableCell({ borders: borders, width:{size:4400,type:'dxa'}, shading:{fill:'3B82F6',type:'clear'}, margins:{top:80,bottom:80,left:120,right:120},
+          children:[new D.Paragraph({children:[new D.TextRun({text:'🚀 OPORTUNIDADES',bold:true,size:22,font:'Arial',color:WHITE})]})] })
+      ]})
+    ];
+    for (var fi = 0; fi < maxFA; fi++) {
+      fodaRows.push(dataRow([fItems[fi]||'', oItems[fi]||''], fW, fi%2===1));
+    }
+    fodaRows.push(new D.TableRow({ children: [
+      new D.TableCell({ borders: borders, width:{size:4400,type:'dxa'}, shading:{fill:'D4891A',type:'clear'}, margins:{top:80,bottom:80,left:120,right:120},
+        children:[new D.Paragraph({children:[new D.TextRun({text:'⚠️ DEBILIDADES',bold:true,size:22,font:'Arial',color:WHITE})]})] }),
+      new D.TableCell({ borders: borders, width:{size:4400,type:'dxa'}, shading:{fill:'E05C45',type:'clear'}, margins:{top:80,bottom:80,left:120,right:120},
+        children:[new D.Paragraph({children:[new D.TextRun({text:'🌩️ AMENAZAS',bold:true,size:22,font:'Arial',color:WHITE})]})] })
+    ]}));
+    for (var di = 0; di < maxDA; di++) {
+      fodaRows.push(dataRow([dItems[di]||'', aItems[di]||''], fW, di%2===1));
+    }
+    children.push(new D.Table({ width:{size:8800,type:'dxa'}, columnWidths:fW, rows:fodaRows }));
+  }
+  children.push(pageBreak());
+
+  // ── MÓDULO 4: PLAN TÉCNICO ─────────────────────────
+  children.push(h1('MÓDULO 4 — Plan Técnico'));
+  [['Ubicación / Local', gv('m4-ubicacion')], ['Área', gv('m4-area') ? gv('m4-area')+ ' m²':''],
+   ['Capacidad Instalada', gv('m4-cap-instalada') ? gv('m4-cap-instalada')+' u/mes':''],
+   ['Capacidad Año 1', gv('m4-cap-pct') ? gv('m4-cap-pct')+'%':'']]
+  .forEach(function(f){ var p=labelVal(f[0],f[1]); if(p) children.push(p); });
+
+  // Productos table
+  if (m4Productos.length) {
+    children.push(spacer(), h2('Objetivos de Producción'));
+    var pW = [1200, 4400, 1800, 1600];
+    var pRows = [headerRow(['N°','Producto / Servicio','Unidad','Cant./Mes'], pW)];
+    m4Productos.forEach(function(p,i){ pRows.push(dataRow([(i+1),p.nombre,p.unidad,p.cantidad],pW,i%2===1)); });
+    children.push(new D.Table({ width:{size:9000,type:'dxa'}, columnWidths:pW, rows:pRows }));
+  }
+
+  // Recursos table
+  if (m4Recursos.length) {
+    children.push(spacer(), h2('Recursos Materiales'));
+    var rW = [1000, 2600, 2000, 1400, 2000];
+    var rRows = [headerRow(['N°','Recurso','Detalle','Cantidad','Unidad'], rW)];
+    m4Recursos.forEach(function(r,i){ rRows.push(dataRow([(i+1),r.nombre,r.detalle,r.cantidad,r.unidad],rW,i%2===1)); });
+    children.push(new D.Table({ width:{size:9000,type:'dxa'}, columnWidths:rW, rows:rRows }));
+  }
+
+  // Activos table
+  if (m4Activos.length) {
+    children.push(spacer(), h2('Activos Fijos'));
+    var aW = [1000, 2400, 1400, 3200, 1000];
+    var aRows = [headerRow(['N°','Activo','Área','Característica','Cant.'], aW)];
+    m4Activos.forEach(function(a,i){ aRows.push(dataRow([(i+1),a.nombre,a.area,a.caract,a.cantidad],aW,i%2===1)); });
+    children.push(new D.Table({ width:{size:9000,type:'dxa'}, columnWidths:aW, rows:aRows }));
+  }
+
+  // Procesos
+  var PCFG = [
+    { key:'operativo', label:'⚙️ Procesos Operativos',       fill: BLUE    },
+    { key:'admin',     label:'📋 Procesos Administrativos',   fill: GREEN_D },
+    { key:'comercial', label:'🛒 Procesos Comerciales',       fill: BROWN   }
+  ];
+  var hasProcesos = PCFG.some(function(pc){ return (m4Procesos[pc.key]||[]).some(function(x){ return x.trim(); }); });
+  if (hasProcesos) {
+    children.push(spacer(), h2('Proceso de Producción / Ciclo del Servicio'));
+    PCFG.forEach(function(pc) {
+      var items = (m4Procesos[pc.key]||[]).filter(function(x){ return x.trim(); });
+      if (!items.length) return;
+      children.push(new D.Paragraph({
+        children: [new D.TextRun({ text: pc.label, bold: true, size: 22, font: 'Arial', color: pc.fill })],
+        spacing: { before: 160, after: 60 }
+      }));
+      items.forEach(function(item) { children.push(bullet(item)); });
+    });
+  }
+
+  // Flujograma note
+  if (flujoSteps.length) {
+    children.push(spacer(), h2('Flujograma de Proceso Productivo'));
+    children.push(para('Los pasos del proceso productivo son:', { italic: true, color: '8C7B70' }));
+    flujoSteps.forEach(function(paso, i) {
+      children.push(bullet((i+1) + '. ' + paso));
+    });
+    children.push(para('(Ver diagrama completo en la aplicación EmprendeUESER)', { italic: true, size: 18, color: '8C7B70' }));
+  }
+  children.push(pageBreak());
+
+  // ── MÓDULO 5: FINANZAS ─────────────────────────────
+  children.push(h1('MÓDULO 5 — Estructura Financiera'));
+  // Gastos Fijos table
+  if (m5GfRows.length) {
+    children.push(spacer(), h2('📋 Gastos Fijos Mensuales'));
+    var gfW = [800, 6200, 2000];
+    var gfWRows = [headerRow(['N°','Rubro / Concepto','Precio (USD)'], gfW)];
+    m5GfRows.forEach(function(r,i){
+      gfWRows.push(dataRow([(i+1),r.rubro,'$'+(parseFloat(r.precio)||0).toFixed(2)],gfW,i%2===1));
+    });
+    var gfTotal = m5GfRows.reduce(function(s,r){return s+(parseFloat(r.precio)||0);},0);
+    gfWRows.push(new D.TableRow({ children: [
+      new D.TableCell({ borders:borders, columnSpan:2, width:{size:7000,type:'dxa'},
+        shading:{fill:'FFF3DC',type:'clear'}, margins:{top:60,bottom:60,left:120,right:120},
+        children:[new D.Paragraph({children:[new D.TextRun({text:'TOTAL GASTOS FIJOS:',bold:true,size:20,font:'Arial',color:DARK})],
+          alignment:'right'})] }),
+      new D.TableCell({ borders:borders, width:{size:2000,type:'dxa'},
+        shading:{fill:'FFF3DC',type:'clear'}, margins:{top:60,bottom:60,left:120,right:120},
+        children:[new D.Paragraph({children:[new D.TextRun({text:'$'+gfTotal.toFixed(2),bold:true,size:22,font:'Arial',color:AMBER})]})] })
+    ]}));
+    children.push(new D.Table({ width:{size:9000,type:'dxa'}, columnWidths:gfW, rows:gfWRows }));
+    children.push(spacer());
+  }
+
+  var costo  = parseFloat(gv('m5-costo'))  || 0;
+  var precio = parseFloat(gv('m5-precio')) || 0;
+  var gastos = parseFloat(gv('m5-gastos')) || 0;
+  var margen = precio - costo;
+  var peqTxt = (costo > 0 && precio > costo && gastos > 0)
+    ? Math.ceil(gastos / margen).toLocaleString() + ' unidades/mes'
+    : '— (datos incompletos)';
+
+  // Materia Prima table
+  if (m5MpRows.length) {
+    children.push(spacer(), h2('🧪 Estructura de Costo — Materia Prima'));
+    var mpW = [800, 2800, 1600, 1200, 1400, 1200];
+    var mpRows = [headerRow(['N°','Producto','Presentación','Precio ($)','Cant.','P. Unitario ($)'], mpW)];
+    m5MpRows.forEach(function(r,i){
+      mpRows.push(dataRow([(i+1),r.producto,r.presentacion,'$'+(r.precio||0),r.cantidades,'$'+(r.unitario||0).toFixed(4)], mpW, i%2===1));
+    });
+    var mpTotal = m5MpRows.reduce(function(s,r){return s+(r.unitario||0);},0);
+    mpRows.push(new D.TableRow({ children: [
+      new D.TableCell({ borders:borders, columnSpan:5, width:{size:7800,type:'dxa'},
+        shading:{fill:'FFF3DC',type:'clear'}, margins:{top:60,bottom:60,left:120,right:120},
+        children:[new D.Paragraph({children:[new D.TextRun({text:'TOTAL COSTO UNITARIO:',bold:true,size:20,font:'Arial',color:DARK})],
+          alignment:'right'})] }),
+      new D.TableCell({ borders:borders, width:{size:1200,type:'dxa'},
+        shading:{fill:'FFF3DC',type:'clear'}, margins:{top:60,bottom:60,left:120,right:120},
+        children:[new D.Paragraph({children:[new D.TextRun({text:'$'+mpTotal.toFixed(4),bold:true,size:22,font:'Arial',color:AMBER})]})] })
+    ]}));
+    children.push(new D.Table({ width:{size:9000,type:'dxa'}, columnWidths:mpW, rows:mpRows }));
+    children.push(spacer());
+  }
+
+  var m5fields = [
+    ['Aporte Propio',    gv('m5-aporte')  ? '$' + gv('m5-aporte')  + ' USD' : ''],
+    ['Crédito Bancario', gv('m5-credito') ? '$' + gv('m5-credito') + ' USD' : ''],
+    ['Costo Unitario',   gv('m5-costo')   ? '$' + gv('m5-costo')   + ' USD' : ''],
+    ['Precio de Venta',  gv('m5-precio')  ? '$' + gv('m5-precio')  + ' USD' : ''],
+    ['Gastos Fijos/mes', gv('m5-gastos')  ? '$' + gv('m5-gastos')  + ' USD' : ''],
+    ['Productos Proyectados', gv('m5-proyectados') ? gv('m5-proyectados') + ' u/mes' : ''],
+    ['VAN', gv('m5-van') ? '$' + gv('m5-van') + ' USD' : ''],
+    ['TIR', gv('m5-tir') ? gv('m5-tir') + '%' : ''],
+    ['PRI', gv('m5-pri')]
+  ];
+  m5fields.forEach(function(f){ var p=labelVal(f[0],f[1]); if(p) children.push(p); });
+
+  children.push(spacer());
+  children.push(new D.Paragraph({
+    children: [
+      new D.TextRun({ text: 'PUNTO DE EQUILIBRIO: ', bold: true, size: 26, font: 'Arial', color: DARK }),
+      new D.TextRun({ text: peqTxt, bold: true, size: 26, font: 'Arial', color: AMBER })
+    ],
+    spacing: { before: 120, after: 120 },
+    border: {
+      top:    { style: 'single', size: 4, color: AMBER },
+      bottom: { style: 'single', size: 4, color: AMBER }
+    }
+  }));
+  children.push(pageBreak());
+
+  // ── MÓDULO 6: RIESGOS ─────────────────────────────
+  children.push(h1('MÓDULO 6 — Gestión de Riesgos'));
+  if (riesgos.length) {
+    var ri6W = [1000, 3500, 1400, 3100];
+    var ri6Rows = [headerRow(['N°', 'Riesgo', 'Nivel', 'Plan de Mitigación'], ri6W)];
+    riesgos.forEach(function(r, i) {
+      ri6Rows.push(dataRow([(i+1), r.riesgo, r.nivel, r.mitigacion], ri6W, i%2===1));
+    });
+    children.push(new D.Table({ width:{size:9000,type:'dxa'}, columnWidths:ri6W, rows:ri6Rows }));
+  } else {
+    children.push(para('Sin riesgos registrados.', { italic: true, color: '8C7B70' }));
+  }
+
+  // ── PIE FINAL ──────────────────────────────────────
+  children.push(spacer(), spacer());
+  children.push(new D.Paragraph({
+    children: [new D.TextRun({ text: 'Documento generado con EmprendeUESER — Referencia educativa: ChocoAmaranto S.A.S. — UESER', size: 18, font: 'Arial', color: '8C7B70', italics: true })],
+    alignment: 'center'
+  }));
+
+  // ═══════════════════════════════════════════════════
+  // ASSEMBLE DOCUMENT
+  // ═══════════════════════════════════════════════════
+  var doc = new D.Document({
+    numbering: {
+      config: [{
+        reference: 'bullets',
+        levels: [{ level: 0, format: 'bullet', text: '•', alignment: 'left',
+          style: { paragraph: { indent: { left: 720, hanging: 360 } } } }]
+      }]
+    },
+    styles: {
+      default: { document: { run: { font: 'Arial', size: 22 } } }
+    },
+    sections: [{
+      properties: {
+        page: {
+          size: { width: 12240, height: 15840 },
+          margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 }
+        }
+      },
+      headers: {
+        default: new D.Header({
+          children: [new D.Paragraph({
+            children: [
+              new D.TextRun({ text: 'Plan de Negocios — ', bold: true, size: 18, font: 'Arial', color: DARK }),
+              new D.TextRun({ text: empresa, bold: true, size: 18, font: 'Arial', color: AMBER })
+            ],
+            border: { bottom: { style: 'single', size: 4, color: AMBER, space: 1 } }
+          })]
+        })
+      },
+      footers: {
+        default: new D.Footer({
+          children: [new D.Paragraph({
+            children: [
+              new D.TextRun({ text: 'EmprendeLab · ChocoAmaranto S.A.S. · Pág. ', size: 16, font: 'Arial', color: '8C7B70' }),
+              new D.TextRun({ children: [new D.PageNumber('decimal')], size: 16, font: 'Arial', color: '8C7B70' })
+            ],
+            alignment: 'center'
+          })]
+        })
+      },
+      children: children
+    }]
+  });
+
+  D.Packer.toBlob(doc).then(function(blob) {
+    var fname = 'Plan_de_Negocios_' + empresa.replace(/\s+/g,'_') + '.docx';
+    S(blob, fname);
+    showToast('📘 Documento Word descargado');
+    if (btn) { btn.querySelector('.export-label').textContent = 'Word (.docx)'; btn.disabled = false; }
+  }).catch(function(e) {
+    console.error(e);
+    showToast('Error al generar Word: ' + e.message);
+    if (btn) { btn.querySelector('.export-label').textContent = 'Word (.docx)'; btn.disabled = false; }
+  });
+}
+
+
+// ===================================================
+// INIT — único DOMContentLoaded
+// ===================================================
+document.addEventListener('DOMContentLoaded', function() {
+  loadFromStorage();
+  renderFlujo();
+  renderCompetidores();
+  renderRiesgos();
+  renderObjetivos();
+  renderValores();
+  renderProductos();
+  renderRecursos();
+  renderActivos();
+  renderProcesos();
+  renderMpTable();
+  renderGfTable();
+  calcIndicadores();
+  updateNav();
+  updateProgress();
+  showWelcome();
+
+  // Export buttons are now in the HTML panel directly
+});
+
+</script>
+<style>
+/* --- Campo con error de validación --- */
+.field-error {
+  border-color: var(--red) !important;
+  box-shadow: 0 0 0 3px rgba(224,92,69,.15) !important;
+  animation: shake .3s ease both;
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+/* --- Pantalla de bienvenida --- */
+#welcome-overlay {
+  position: fixed; inset: 0;
+  background: rgba(62,31,0,.55);
+  z-index: 99000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  transition: opacity .3s;
+}
+.welcome-box {
+  background: #fff;
+  border-radius: 24px;
+  padding: 2rem 1.75rem;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  border-top: 6px solid var(--amber);
+  animation: fadeUp .4s ease both;
+}
+.welcome-steps {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: .9rem 1rem;
+  text-align: left;
+  margin-top: .75rem;
+}
+.ws {
+  font-size: .82rem;
+  color: var(--cocoa-m);
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .25rem 0;
+}
+.ws span {
+  background: var(--amber);
+  color: var(--cocoa);
+  font-weight: 700;
+  font-size: .7rem;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* --- Estilos de IMPRESIÓN completos --- */
+/* =============================================
+   PANEL DE EXPORTACIÓN
+============================================= */
+.export-panel {
+  background: linear-gradient(135deg, var(--cocoa), var(--cocoa-m));
+  border-radius: 16px;
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+}
+.export-panel-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: .88rem;
+  color: #fff;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.export-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.export-btn {
+  background: rgba(255,255,255,.10);
+  border: 1.5px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  padding: .75rem .5rem;
+  cursor: pointer;
+  transition: background .2s, transform .15s, border-color .2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+}
+.export-btn:hover {
+  background: rgba(255,255,255,.2);
+  border-color: var(--amber);
+  transform: translateY(-2px);
+}
+.export-btn:active { transform: translateY(0); }
+.export-pdf {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.export-icon { font-size: 1.5rem; line-height: 1; }
+.export-label {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: .8rem;
+  color: #fff;
+  letter-spacing: .04em;
+}
+.export-desc {
+  font-size: .65rem;
+  color: rgba(255,255,255,.6);
+  line-height: 1.3;
+}
+.export-pdf   { border-color: rgba(245,166,35,.5); }
+.export-pdf:hover { border-color: #F5A623; background: rgba(245,166,35,.15); }
+.export-html  { border-color: rgba(59,130,246,.5); }
+.export-html:hover { border-color: #3B82F6; background: rgba(59,130,246,.15); }
+.export-txt   { border-color: rgba(255,255,255,.3); }
+.export-json  { border-color: rgba(42,157,92,.5); }
+.export-json:hover { border-color: #2A9D5C; background: rgba(42,157,92,.15); }
+.export-png   { border-color: rgba(139,92,246,.5); }
+.export-png:hover { border-color: #8B5CF6; background: rgba(139,92,246,.15); }
+.export-word  { border-color: rgba(37,99,235,.5); }
+.export-word:hover { border-color: #1d4ed8; background: rgba(37,99,235,.2); }
+.export-reset { border-color: rgba(224,92,69,.5); }
+.export-reset:hover { border-color: #E05C45; background: rgba(224,92,69,.15); }
+
+/* Import JSON button inside JSON card */
+.import-hint {
+  font-size: .62rem;
+  color: rgba(255,255,255,.45);
+  margin-top: .15rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  padding: 0;
+}
+.import-hint:hover { color: rgba(255,255,255,.75); }
+
+/* =============================================
+   RESUMEN — MINI TABLAS Y PROCESOS
+============================================= */
+.sum-subsection-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--amber-d);
+  margin: .75rem 0 .4rem;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: .25rem;
+}
+.sum-mini-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  margin-bottom: .5rem;
+  font-size: .78rem;
+}
+.sum-mini-table thead tr { background: var(--cocoa); color: #fff; }
+.sum-mini-table thead th {
+  padding: .3rem .5rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  text-align: left;
+}
+.sum-mini-table tbody tr { background: #fff; }
+.sum-mini-table tbody tr:nth-child(even) { background: var(--cream); }
+.sum-mini-table tbody td {
+  padding: .28rem .5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: .78rem;
+}
+.sum-mini-table tbody tr:last-child td { border-bottom: none; }
+
+.sum-procesos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+.sum-proceso-block {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+.sum-proceso-hdr {
+  padding: .35rem .65rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #fff;
+}
+.sum-op .sum-proceso-hdr { background: #002060; }
+.sum-ad .sum-proceso-hdr { background: #375623; }
+.sum-co .sum-proceso-hdr { background: #7B3F00; }
+.sum-proceso-item {
+  padding: .22rem .65rem;
+  font-size: .78rem;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  color: var(--cocoa);
+}
+
+@media print {
+  /* Ocultar toda la UI de la app */
+  .app-header, .progress-wrap, .stepper-nav, .bottom-nav,
+  .btn-ejemplo, .btn-primary-custom, .btn-outline-custom,
+  #mod-1, #mod-2, #mod-3, #mod-4, #mod-5, #mod-6,
+  .toast-msg, #welcome-overlay { display: none !important; }
+
+  /* Mostrar solo el resumen */
+  #mod-7 {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+    animation: none !important;
+  }
+  body { background: #fff; font-size: 11pt; }
+  .main-content { padding: 0; max-width: 100%; }
+  .summary-section { break-inside: avoid; margin-bottom: 1rem; }
+  .summary-section h6 { font-size: 10pt; letter-spacing: .05em; }
+  .summary-row { font-size: 10pt; }
+  .module-header { margin-bottom: .5rem; }
+
+  /* Encabezado de impresión */
+  #mod-7::before {
+    content: 'PLAN DE NEGOCIOS — EMPRENDE UESER';
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 16pt;
+    font-weight: 800;
+    color: #3E1F00;
+    border-bottom: 3px solid #F5A623;
+    padding-bottom: .5rem;
+    margin-bottom: 1.5rem;
+  }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
